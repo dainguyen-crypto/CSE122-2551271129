@@ -1,0 +1,108 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: #EFEFEF;
+    color: #333333;
+    padding: 40px 0;
+}
+
+/* Khung thẻ CV */
+.the-cv {
+    width: 860px;
+    margin: 0 auto;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Cột thông tin trái */
+.cot-trai {
+    background: linear-gradient(180deg, #1565C0, #0d3f7a);
+    color: #FFFFFF;
+    padding: 35px 25px;
+}
+
+/* Avatar chữ tròn, vẽ hoàn toàn bằng CSS */
+.avatar {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 20px;
+    background-color: #FFFFFF;
+    color: #1565C0;
+    font-size: 36px;
+    font-weight: bold;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cot-trai h1 {
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.chuc-danh {
+    text-align: center;
+    color: #D6E4F0;
+    margin-bottom: 30px;
+}
+
+/* Danh sách liên hệ căn trái */
+.lien-he {
+    list-style: none;
+}
+
+.lien-he li {
+    padding: 7px 0;
+    font-size: 13px;
+    color: #EAF2FA;
+}
+
+/* Cột phải nền trắng */
+.cot-phai {
+    background-color: #FFFFFF;
+    padding: 30px 35px;
+}
+
+/* Tiêu đề mục: gạch chân phân cách */
+.cot-phai h2 {
+    color: #1565C0;
+    font-size: 16px;
+    border-bottom: 2px solid #e3ebf5;
+    padding-bottom: 6px;
+    margin: 20px 0 12px;
+}
+
+.cot-phai h2:first-child {
+    margin-top: 0;
+}
+
+.cot-phai p {
+    line-height: 1.6;
+}
+
+/* Danh sách kỹ năng dạng chip */
+.ky-nang {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ky-nang li {
+    background-color: #E3EBF5;
+    color: #1565C0;
+    font-size: 13px;
+    padding: 6px 16px;
+    border-radius: 999px;
+}

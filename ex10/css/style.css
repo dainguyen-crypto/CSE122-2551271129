@@ -1,0 +1,127 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: #EFEFEF;
+    color: #333333;
+    padding: 40px 0;
+}
+
+/* Khung thẻ Form */
+.the-form {
+    width: 660px;
+    margin: 0 auto;
+    border-radius: 12px;
+    background-color: #FFFFFF;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Đầu thẻ Form */
+.the-form header {
+    background-color: #0f766e;
+    color: #FFFFFF;
+    padding: 20px 26px;
+}
+
+.the-form header h1 {
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.the-form header p {
+    font-size: 14px;
+    color: #D8EDE9;
+}
+
+/* Thân form */
+.the-form form {
+    padding: 22px 26px 28px;
+}
+
+/* Hàng 2 cột ngang nhau */
+.dong-2-cot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.o-nhap {
+    margin-bottom: 18px;
+}
+
+.o-nhap label {
+    display: block;
+    font-weight: bold;
+    color: #334155;
+    margin-bottom: 6px;
+}
+
+.o-nhap input,
+.o-nhap select,
+.o-nhap textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 14px;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    color: #333333;
+}
+
+.o-nhap textarea {
+    resize: vertical;
+}
+
+.o-nhap input:focus,
+.o-nhap select:focus,
+.o-nhap textarea:focus {
+    outline: none;
+    border-color: #0f766e;
+}
+
+/* Hàng checkbox */
+.dong-checkbox {
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.dong-checkbox input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+}
+
+.dong-checkbox label {
+    color: #334155;
+}
+
+/* Hàng nút bấm */
+.dong-nut {
+    display: flex;
+    gap: 12px;
+}
+
+.nut-gui,
+.nut-lai {
+    padding: 11px 22px;
+    font-size: 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.nut-gui {
+    background-color: #0f766e;
+    color: #FFFFFF;
+}
+
+.nut-lai {
+    background-color: #e2e8f0;
+    color: #334155;
+}

@@ -1,0 +1,42 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h1{
+    color: #c2185b;
+    font-size: 26px;
+    text-align: center;
+    margin: 0 0 20px;
+}
+
+.bo-cuc-2-cot{
+    display:grid;
+    grid-template-columns: 220px 1fr;
+    gap : 24px;
+    margin: auto;
+}
+
+.nhan-muc{
+    background-color: #ffc0cb;
+    color: black;
+    font-weight: bold;
+    display: inline-block;
+    padding : 4px 10px;
+    font-size: 16px;
+}
+
+.ds-vuong{
+    line-height: 1.9;
+    padding-left: 14px;
+}
+
+.ds-tron{
+    line-height: 1.9;
+    padding-left: 14px;
+}
+
+.bo-cuc-2-cot .noi-dung p {
+    color: #0000ee;
+    text-decoration: underline;
+    text-align: center;
+}

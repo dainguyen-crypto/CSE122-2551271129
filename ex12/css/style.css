@@ -1,0 +1,106 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: url("images/Nen.gif") no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.khung-bai {
+  width: 420px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+}
+
+/* Tờ lịch bloc */
+.to-lich {
+  border: 1px solid #ccc;
+  background: #FFFFFF;
+  border-radius: 6px;
+  padding: 16px;
+  text-align: center;
+}
+
+.to-lich .nam {
+  color: #C62828;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.to-lich .thang {
+  color: #1565C0;
+  font-size: 18px;
+}
+
+.to-lich .ngay {
+  color: #C62828;
+  font-size: 52px;
+  font-weight: bold;
+  line-height: 1.1;
+}
+
+.to-lich .thu {
+  color: #1565C0;
+  font-size: 18px;
+}
+
+/* Dòng lời chào */
+.chao {
+  color: #C62828;
+  font-size: 17px;
+  font-style: italic;
+  margin: 16px 0;
+  text-align: center;
+}
+
+/* Biểu mẫu tra cứu */
+#form-lich {
+  border: 2px solid #1565C0;
+  border-radius: 8px;
+  padding: 14px 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+#form-lich label {
+  display: block;
+  text-align: center;
+  font-weight: 600;
+}
+
+#form-lich input {
+  display: block;
+  width: 72px;
+  margin-top: 4px;
+  padding: 6px;
+  text-align: center;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+#form-lich button {
+  padding: 10px 16px;
+  background: #546E7A;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#form-lich button:hover {
+  background: #455A64;
+}

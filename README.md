@@ -20,7 +20,8 @@ CSE122-2551271129/
 ├── ex09/               # Bài 09 - Trang Hồ sơ cá nhân (CV Online)
 ├── ex10/               # Bài 10 - Biểu mẫu liên hệ (HTML5 Form)
 ├── ex11/               # Bài 11 - Thư viện ảnh Việt Nam
-└── ex12/               # Bài 12 - Ứng dụng In lịch tờ theo Ngày – Tháng – Năm
+├── ex12/               # Bài 12 - Ứng dụng In lịch tờ theo Ngày – Tháng – Năm
+└── ex13/               # Bài 13 - Đồng hồ số điện tử thời gian thực (setInterval)
 ```
 
 Mỗi thư mục `exXX/` đều có cấu trúc chuẩn gồm `index.html`, `README.md`, `css/style.css`, kèm `images/` (nếu bài sử dụng hình ảnh) và `js/script.js` (nếu bài có xử lý tương tác JavaScript).
@@ -41,12 +42,13 @@ Mỗi thư mục `exXX/` đều có cấu trúc chuẩn gồm `index.html`, `REA
 | 10 | [`ex10/`](./ex10/index.html) | Biểu mẫu liên hệ (HTML5 Form) | HTML5, CSS3 | [README.md](./ex10/README.md) |
 | 11 | [`ex11/`](./ex11/index.html) | Thư viện ảnh Việt Nam (`figure` / `figcaption`) | HTML5, CSS3 | [README.md](./ex11/README.md) |
 | 12 | [`ex12/`](./ex12/index.html) | Ứng dụng In lịch tờ theo Ngày – Tháng – Năm | HTML5, CSS3, JS ES6+ | [README.md](./ex12/README.md) |
+| 13 | [`ex13/`](./ex13/index.html) | Đồng hồ số điện tử thời gian thực (`setInterval`) | HTML5, CSS3, JS | [README.md](./ex13/README.md) |
 
 ## Công nghệ & Quy chuẩn thực hiện
 
 - **HTML5**: Tổ chức tài liệu chuẩn ngữ nghĩa (`<main>`, `<header>`, `<nav>`, `<article>`, `<section>`, `<figure>`), gắn `label` và `alt` đầy đủ cho biểu mẫu và hình ảnh.
 - **CSS3**: Tách riêng trong `css/style.css`, sử dụng biến `:root`, Flexbox, CSS Grid, pseudo-elements (`::first-letter`, `::before`) và Media Queries cho responsive.
-- **JavaScript (ES6+)**: Tách riêng trong `js/script.js` với `defer`, dùng `addEventListener`, `Date`, `Intl.DateTimeFormat('vi-VN')` và kiểm tra tính hợp lệ dữ liệu nhập.
+- **JavaScript (ES6+)**: Tách riêng trong `js/script.js` (`defer` hoặc đặt trước `</body>`), dùng `addEventListener`, `Date`, `Intl.DateTimeFormat('vi-VN')`, `setInterval` và kiểm tra tính hợp lệ dữ liệu nhập.
 - **Git Workflow**: Thực hiện commit rõ ràng theo quy chuẩn Conventional Commits (`feat`, `fix`, `docs`, `style`, `chore`) gắn phạm vi từng bài tập.
 
 ## Hướng dẫn mở và chạy bài tập
@@ -56,7 +58,7 @@ Mỗi thư mục `exXX/` đều có cấu trúc chuẩn gồm `index.html`, `REA
    git clone https://github.com/dainguyen-crypto/CSE122-2551271129.git
    cd CSE122-2551271129
    ```
-2. Mở trực tiếp tệp `exXX/index.html` (ví dụ `ex12/index.html`) bằng trình duyệt web, hoặc khởi chạy bằng tiện ích **Live Server** trong VS Code.
+2. Mở trực tiếp tệp `exXX/index.html` (ví dụ `ex13/index.html`) bằng trình duyệt web, hoặc khởi chạy bằng tiện ích **Live Server** trong VS Code.
 3. Xem hướng dẫn và kịch bản kiểm tra riêng của từng bài trong tệp `exXX/README.md` tương ứng.
 
 ## Tác giả

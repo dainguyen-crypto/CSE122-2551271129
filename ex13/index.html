@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 13: Đồng hồ số điện tử thời gian thực</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="clock-app">
+    <h1 class="sr-only">Bài 13: Đồng hồ số điện tử thời gian thực</h1>
+
+    <!-- Khung đồng hồ nền đen: 6 chữ số hh:mm:ss và 2 dấu hai chấm nhấp nháy -->
+    <div class="clock-display" role="region" aria-label="Đồng hồ điện tử thời gian thực">
+      <img id="hour-tens" class="clock-digit" src="images/00.gif" alt="Giờ hàng chục">
+      <img id="hour-ones" class="clock-digit" src="images/00.gif" alt="Giờ hàng đơn vị">
+
+      <img class="clock-colon" src="images/haicham.gif" alt=":">
+
+      <img id="minute-tens" class="clock-digit" src="images/00.gif" alt="Phút hàng chục">
+      <img id="minute-ones" class="clock-digit" src="images/00.gif" alt="Phút hàng đơn vị">
+
+      <img class="clock-colon" src="images/haicham.gif" alt=":">
+
+      <img id="second-tens" class="clock-digit" src="images/00.gif" alt="Giây hàng chục">
+      <img id="second-ones" class="clock-digit" src="images/00.gif" alt="Giây hàng đơn vị">
+    </div>
+
+    <!-- Khung hiển thị lời chào theo giờ hệ thống -->
+    <div class="greeting-card" aria-live="polite">
+      <p class="greeting-text" id="greeting-text">Đang tải...</p>
+    </div>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

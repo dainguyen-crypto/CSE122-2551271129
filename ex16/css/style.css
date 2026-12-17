@@ -22,6 +22,28 @@
   --radius-sm: 8px;
 }
 
+/* ----- Bản tối: chỉ đổi giá trị token, không đụng vào rule bên dưới ----- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0a1a;
+    --surface: #1a1428;
+    --primary: #a78bfa;
+    --primary-strong: #c4b5fd;
+    --primary-soft: #3b2a5e;
+    --primary-tint: #241b38;
+    --on-primary: #1a1428;
+    --text: #f3f0fa;
+    --text-muted: #a8a2b8;
+    --text-faint: #787184;
+    --border: #3b2f52;
+    --danger-bg: #4a1d1d;
+    --danger-fg: #fca5a5;
+    --danger-hover: #5f2626;
+    --ring: rgba(167, 139, 250, .25);
+    --shadow: 0 14px 34px rgba(0, 0, 0, .5);
+  }
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
@@ -101,6 +123,13 @@ body {
   transition: background .15s ease;
 }
 .add-bar button:hover { background: var(--primary-strong); }
+
+/* Vòng viền chỉ hiện khi điều hướng bằng bàn phím, không hiện khi click chuột */
+.add-bar button:focus-visible,
+.delete-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
 
 /* ===== Dòng báo lỗi ô nhập ===== */
 .error-note {
@@ -187,12 +216,23 @@ body {
 }
 
 /* ===== RESPONSIVE ===== */
-@media (max-width: 480px) {
+/* Breakpoint 1: màn hẹp vừa — khung chiếm hết chiều ngang */
+@media (max-width: 700px) {
   body { padding: 24px 12px; }
   .app { width: 100%; }
+}
+
+/* Breakpoint 2: màn điện thoại — ô nhập và nút Thêm xếp chồng */
+@media (max-width: 480px) {
   .app > header { padding: 16px; }
   .add-bar  { flex-direction: column; padding: 14px 16px; }
   .add-bar button { padding: 11px; }
   .todo-item   { padding: 12px 16px; gap: 10px; }
   .counter  { padding: 12px 16px; }
+}
+
+/* Người dùng tắt hiệu ứng chuyển động -> bỏ animation, giữ nguyên bố cục */
+@media (prefers-reduced-motion: reduce) {
+  .todo-item { animation: none; }
+  .add-bar button, .delete-btn { transition: none; }
 }

@@ -1,12 +1,41 @@
 /* ============ BÀI 19: TRANG ĐỊA DANH MŨI NÉ ============ */
 
+/* ----- Design tokens ----- */
+:root {
+  --bg: #fffdf7;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --title: #c9a227;
+  --frame: #e07b00;
+  --highlight: #e53935;
+  --placeholder: #efe6d6;
+  --shadow: 0 12px 26px rgba(0, 0, 0, .28);
+  --title-shadow: 2px 2px 0 rgba(198, 40, 40, .55),
+                  4px 4px 10px rgba(198, 40, 40, .25);
+  --radius: 8px;
+}
+
+/* ----- Bản tối: chỉ đổi giá trị token ----- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12100c;
+    --surface: #1c1913;
+    --text: #ece7df;
+    --title: #e3c04f;
+    --frame: #b46200;
+    --highlight: #ff8a80;
+    --placeholder: #2a2418;
+    --shadow: 0 12px 26px rgba(0, 0, 0, .6);
+  }
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
   /* Tránh Georgia: font này render dấu tiếng Việt bị lệch */
   font-family: "Times New Roman", "Nimbus Roman", serif;
-  background: #fffdf7;
-  color: #1f2937;
+  background: var(--bg);
+  color: var(--text);
   line-height: 1.7;
   padding: 36px 18px;
 }
@@ -26,9 +55,9 @@ body {
   width: 100%;
   height: auto;          /* HTML đã khai báo 500x325 nên không cần ép tỉ lệ */
   display: block;
-  border-radius: 8px;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, .28);
-  background: #efe6d6;   /* màu chờ khi ảnh chưa tải kịp */
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: var(--placeholder);
 }
 
 /* ===== CỘT PHẢI ===== */
@@ -36,28 +65,33 @@ body {
 
 /* --- Tiêu đề vàng đồng, nổi khối bằng 2 lớp bóng đỏ --- */
 h1 {
-  color: #c9a227;
+  color: var(--title);
   font-size: 28px;
   font-style: italic;
   font-weight: 700;
   margin-bottom: 16px;
-  text-shadow: 2px 2px 0 rgba(198, 40, 40, .55),
-               4px 4px 10px rgba(198, 40, 40, .25);
+  text-shadow: var(--title-shadow);
 }
 
 /* --- Khung nội dung viền nét đứt --- */
 .intro {
-  border: 2px dashed #e07b00;
-  border-radius: 8px;
+  border: 2px dashed var(--frame);
+  border-radius: var(--radius);
   padding: 18px 22px;
-  background: #ffffff;
+  background: var(--surface);
 }
 .intro p { margin-bottom: 12px; text-align: justify; }
 .intro p:last-child { margin-bottom: 0; }
 
 /* --- Tô nổi bật từ khoá địa danh --- */
 .highlight {
-  color: #e53935;
+  color: var(--highlight);
   font-weight: 700;
   font-style: italic;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 700px) {
+  .mui-ne-page { grid-template-columns: 1fr; gap: 20px; }
+  h1 { font-size: 24px; }
 }

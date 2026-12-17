@@ -1,12 +1,35 @@
 /* ============ BÀI 18: BÔNG ĐIÊN ĐIỂN ============ */
 
+/* ----- Design tokens ----- */
+:root {
+  --bg: #fffdf6;
+  --text: #1f2937;
+  --accent: #e65100;
+  --box: #2e7d32;
+  --box-bg: #f4fbf4;
+  --placeholder: #f5efe4;
+  --radius: 8px;
+}
+
+/* ----- Bản tối: chỉ đổi giá trị token ----- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14110b;
+    --text: #ece7df;
+    --accent: #ffb74d;
+    --box: #81c784;
+    --box-bg: #17240f;
+    --placeholder: #2a2418;
+  }
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
   /* KHÔNG dùng Georgia: font này hiển thị dấu tiếng Việt bị lệch */
   font-family: "Times New Roman", "Nimbus Roman", serif;
-  background: #fffdf6;
-  color: #1f2937;
+  background: var(--bg);
+  color: var(--text);
   line-height: 1.65;
   padding: 34px 16px;
 }
@@ -18,7 +41,7 @@ body {
 
 /* ===== 1. TIÊU ĐỀ 2 DÒNG ===== */
 h1 {
-  color: #e65100;
+  color: var(--accent);
   font-size: 30px;
   font-weight: 700;
   margin-bottom: 18px;
@@ -46,7 +69,7 @@ h1 span {
   float: left;
   font-size: 3rem;
   font-weight: 700;
-  color: #e65100;
+  color: var(--accent);
   line-height: .8;
   padding: 4px 8px 0 0;
 }
@@ -54,25 +77,32 @@ h1 span {
 .photo-col img {
   width: 100%;
   display: block;
-  border-radius: 8px;
+  border-radius: var(--radius);
   object-fit: cover;
   aspect-ratio: 4 / 3;
-  background: #f5efe4;   /* màu chờ khi ảnh chưa tải kịp */
+  background: var(--placeholder);   /* màu chờ khi ảnh chưa tải kịp */
 }
 
 /* ===== 3. HỘP PHỤ "HƯƠNG VỊ MIỀN NAM" ===== */
 .southern-flavors {
   margin-top: 26px;
   padding: 16px 22px 20px;
-  border: 2px solid #2e7d32;
-  border-radius: 8px;
-  background: #f4fbf4;
+  border: 2px solid var(--box);
+  border-radius: var(--radius);
+  background: var(--box-bg);
 }
 .southern-flavors h2 {
-  color: #2e7d32;
+  color: var(--box);
   font-size: 19px;
   font-style: italic;
   font-weight: 700;
   margin-bottom: 10px;
 }
 .southern-flavors li { margin-bottom: 7px; }
+
+/* ===== RESPONSIVE ===== */
+/* Màn hẹp: hai cột gộp một, ảnh nhảy lên đầu cho dễ nhìn */
+@media (max-width: 700px) {
+  .article-grid { grid-template-columns: 1fr; }
+  .photo-col { order: -1; }
+}

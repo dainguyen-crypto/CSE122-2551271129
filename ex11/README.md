@@ -4,6 +4,10 @@
 
 Trang **Thư viện ảnh Việt Nam** trưng bày bộ sưu tập 6 danh thắng tiêu biểu trên nền giao diện tối hiện đại, sử dụng thẻ ngữ nghĩa `<figure>` và `<figcaption>` theo bố cục lưới 3 cột × 2 hàng.
 
+## Ảnh chụp minh họa
+
+![Giao diện ex11](../docs/screenshots/ex11.png)
+
 ## Cấu trúc thư mục
 
 ```text
@@ -30,6 +34,12 @@ ex11/
   - Ảnh đồng bộ chiều cao `170px` với `object-fit: cover; display: block;` giúp 6 khung ảnh đều nhau mà không bị méo hình.
 
 ## Cách chạy
+
+`ash
+npx live-server ex11
+# hoặc
+python -m http.server 8000
+`
 
 Mở trực tiếp tệp `ex11/index.html` bằng trình duyệt web hoặc **Live Server**.
 

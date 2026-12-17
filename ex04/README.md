@@ -4,6 +4,10 @@
 
 Trang giới thiệu thành phố **Đà Nẵng** với tiêu đề hai dòng viết hoa, ảnh banner toàn chiều rộng bo góc, thanh tiêu đề phụ nền xanh và chữ cái đầu đoạn phóng lớn màu đỏ.
 
+## Ảnh chụp minh họa
+
+![Giao diện ex04](../docs/screenshots/ex04.png)
+
 ## Cấu trúc thư mục
 
 ```text
@@ -25,6 +29,12 @@ ex04/
   - `h2` nền xanh `#1565C0`, chữ trắng căn lề phải; `p::first-letter` tạo chữ cái đầu màu đỏ `#c62828` cỡ `3rem`.
 
 ## Cách chạy
+
+`ash
+npx live-server ex04
+# hoặc
+python -m http.server 8000
+`
 
 Mở trực tiếp tệp `ex04/index.html` bằng trình duyệt web hoặc **Live Server**.
 

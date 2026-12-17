@@ -4,6 +4,10 @@
 
 Trang tin tức tổng hợp gồm phần đầu trang, thanh điều hướng chuyên mục bên trái (*Tình yêu và gia đình*, *Sức khỏe*, *Du lịch*, *Ẩm thực*, *Âm nhạc*) và vùng nội dung chính chứa các bài viết ngắn kèm ảnh minh họa.
 
+## Ảnh chụp minh họa
+
+![Giao diện ex08](../docs/screenshots/ex08.png)
+
 ## Cấu trúc thư mục
 
 ```text
@@ -31,6 +35,12 @@ ex08/
   - Thanh tiêu đề chuyên mục `.bar-muc` nền xanh `#1668C1`, chữ trắng, bo góc `4px`; ảnh minh họa `.anh-nho` rộng `140px` đặt `float: right`.
 
 ## Cách chạy
+
+`ash
+npx live-server ex08
+# hoặc
+python -m http.server 8000
+`
 
 Mở trực tiếp tệp `ex08/index.html` bằng trình duyệt web hoặc **Live Server**.
 

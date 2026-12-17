@@ -4,6 +4,10 @@
 
 Trang giới thiệu hành trình du lịch Trung Hoa (*“Bất đáo Trường Thành phi hảo hán”...*) của Công ty du lịch Hoàn Mỹ, nổi bật với khung nền chuyển sắc vàng đồng và ảnh minh họa Vạn Lý Trường Thành thả nổi bên phải văn bản.
 
+## Ảnh chụp minh họa
+
+![Giao diện ex02](../docs/screenshots/ex02.png)
+
 ## Cấu trúc thư mục
 
 ```text
@@ -23,6 +27,12 @@ ex02/
 - **Xử lý ảnh nổi**: `.anh-noi` rộng `260px`, đặt `float: right`, viền trắng mờ `3px solid rgba(255,255,255,0.85)` và bo góc nhẹ để chữ ôm gọn xung quanh ảnh.
 
 ## Cách chạy
+
+`ash
+npx live-server ex02
+# hoặc
+python -m http.server 8000
+`
 
 Mở trực tiếp tệp `ex02/index.html` bằng trình duyệt web hoặc qua **Live Server** trong VS Code.
 

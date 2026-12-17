@@ -4,6 +4,10 @@
 
 Ứng dụng hiển thị **đồng hồ LED 7 thanh thời gian thực** theo định dạng `hh:mm:ss` bằng bộ ảnh số GIF (`00.gif`–`09.gif`) và hai dấu hai chấm nhấp nháy (`haicham.gif`) trên nền đen `#000000`, kết hợp khung lời chào tự động thay đổi theo giờ hệ thống.
 
+## Ảnh chụp minh họa
+
+![Giao diện ex13](../docs/screenshots/ex13.png)
+
 ## Cấu trúc thư mục
 
 ```text
@@ -28,10 +32,16 @@ ex13/
   - Khung lời chào nền trắng `#FFFFFF`, chữ đỏ `#C62828`, font `"Times New Roman", Georgia, serif`, hỗ trợ responsive cho màn hình từ `320px`.
 - **JavaScript thuần**:
   - Tách hàng chục (`Math.floor(value / 10)`) và hàng đơn vị (`value % 10`) để gán ảnh `images/0X.gif` tương ứng.
-  - Hiển thị lời chào theo 5 khung giờ (`5–10h`: sáng, `11–12h`: trưa, `13–17h`: chiều, `18–21h`: tối, còn lại: chúc ngủ ngon).
+  - Hiển thị lời chào theo 3 khung giờ (`< 12h`: `"Chào buổi sáng!"`, `12h–17h`: `"Chào buổi chiều!"`, `>= 18h`: `"Chào buổi tối!"`).
   - Gọi `updateClock()` ngay khi tải trang và lặp lại mỗi `1000ms` bằng `setInterval`.
 
 ## Cách chạy
+
+`ash
+npx live-server ex13
+# hoặc
+python -m http.server 8000
+`
 
 Mở trực tiếp tệp `ex13/index.html` bằng trình duyệt web hoặc sử dụng **Live Server** trong VS Code.
 

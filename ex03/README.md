@@ -4,6 +4,10 @@
 
 Trang bài viết giới thiệu di sản thiên nhiên thế giới **Vịnh Hạ Long** với đoạn mở đầu (sapo) nổi bật, chữ cái đầu đoạn phóng lớn (Drop Cap) và ảnh minh họa căn phải trong khung bài viết trên nền xanh đại dương.
 
+## Ảnh chụp minh họa
+
+![Giao diện ex03](../docs/screenshots/ex03.png)
+
 ## Cấu trúc thư mục
 
 ```text
@@ -25,6 +29,12 @@ ex03/
   - Tạo chữ cái lớn đầu đoạn bằng pseudo-element `p.than-bai::first-letter` (`font-size: 3em; float: left`).
 
 ## Cách chạy
+
+`ash
+npx live-server ex03
+# hoặc
+python -m http.server 8000
+`
 
 Mở trực tiếp tệp `ex03/index.html` bằng trình duyệt web hoặc **Live Server**.
 

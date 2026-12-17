@@ -4,6 +4,10 @@
 
 Trang biểu mẫu **“Liên hệ với chúng tôi”** gồm phần đầu thẻ màu xanh ngọc, các trường nhập liệu bố cục 2 cột (*Họ và tên*, *Email*, *Số điện thoại*, *Chủ đề*), vùng nhập nội dung dài, ô xác nhận checkbox và cụm nút *Gửi liên hệ* / *Nhập lại*.
 
+## Ảnh chụp minh họa
+
+![Giao diện ex10](../docs/screenshots/ex10.png)
+
 ## Cấu trúc thư mục
 
 ```text
@@ -25,6 +29,12 @@ ex10/
   - Hỗ trợ trạng thái `:focus` đổi màu viền input sang `#0f766e` và nhóm nút `.dong-nut` căn ngang bằng Flexbox.
 
 ## Cách chạy
+
+`ash
+npx live-server ex10
+# hoặc
+python -m http.server 8000
+`
 
 Mở trực tiếp tệp `ex10/index.html` bằng trình duyệt web hoặc **Live Server**.
 

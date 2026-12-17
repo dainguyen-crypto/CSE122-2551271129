@@ -4,6 +4,10 @@
 
 Trang giới thiệu doanh nghiệp **Công ty Hoa tươi Nhân Ái** sử dụng bố cục 2 cột gồm cột ảnh hoa hồng bên trái và cột nội dung giới thiệu, thông tin liên hệ cùng dòng bản quyền bên phải.
 
+## Ảnh chụp minh họa
+
+![Giao diện ex05](../docs/screenshots/ex05.png)
+
 ## Cấu trúc thư mục
 
 ```text
@@ -23,6 +27,12 @@ ex05/
 - **Kiểu dáng**: Tiêu đề chính màu `#c2185b`, nhãn mục `.nhan-muc` có nền hồng `#ffc0cb` dạng `inline-block`, dòng bản quyền căn giữa gạch chân màu `#0000ee`.
 
 ## Cách chạy
+
+`ash
+npx live-server ex05
+# hoặc
+python -m http.server 8000
+`
 
 Mở trực tiếp tệp `ex05/index.html` bằng trình duyệt web hoặc **Live Server**.
 

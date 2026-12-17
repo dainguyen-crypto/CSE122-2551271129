@@ -4,6 +4,10 @@
 
 Ứng dụng web mô phỏng **tờ lịch bloc truyền thống**, tự động hiển thị ngày hiện tại và lời chào theo khung giờ hệ thống khi mở trang, đồng thời cho phép người dùng tra cứu thứ trong tuần cho bất kỳ ngày dương lịch hợp lệ nào mà không tải lại trang.
 
+## Ảnh chụp minh họa
+
+![Giao diện ex12](../docs/screenshots/ex12.png)
+
 ## Cấu trúc thư mục
 
 ```text
@@ -31,6 +35,12 @@ ex12/
   - Xử lý `submit` với `event.preventDefault()`, đồng bộ giá trị form ban đầu theo ngày hiển thị, kiểm tra số nguyên chặt chẽ và phát hiện ngày tràn tháng (`31/02`, `29/02` năm không nhuận, `31/04`, ...).
 
 ## Cách chạy
+
+`ash
+npx live-server ex12
+# hoặc
+python -m http.server 8000
+`
 
 Mở trực tiếp tệp `ex12/index.html` bằng trình duyệt web hoặc sử dụng **Live Server** trong VS Code.
 

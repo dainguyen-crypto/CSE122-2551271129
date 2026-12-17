@@ -4,6 +4,10 @@
 
 Trang web trình bày bài thơ **Bốn mùa** gồm ba khổ thơ xen kẽ các đường kẻ phân cách, đặt trong một khung thẻ căn giữa màn hình với bảng màu tương phản rõ ràng giữa khổ xanh và khổ đỏ.
 
+## Ảnh chụp minh họa
+
+![Giao diện ex01](../docs/screenshots/ex01.png)
+
 ## Cấu trúc thư mục
 
 ```text
@@ -21,6 +25,12 @@ ex01/
 - **Bố cục & Kiểu chữ**: Dùng Flexbox trên `body` để căn giữa khung thơ (`width: 640px; max-width: 100%`), phông chữ `"Times New Roman", serif`, các khổ thơ in nghiêng với `line-height: 1.7`.
 
 ## Cách chạy
+
+`ash
+npx live-server ex01
+# hoặc
+python -m http.server 8000
+`
 
 Mở trực tiếp tệp `ex01/index.html` bằng trình duyệt web hoặc sử dụng tiện ích **Live Server** trong VS Code.
 

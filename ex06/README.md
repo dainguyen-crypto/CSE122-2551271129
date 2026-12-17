@@ -4,6 +4,10 @@
 
 Trang trình bày bảng danh sách **8 món ngon Hà Nội** với bố cục 2 cột (ảnh minh họa bên trái, bảng dữ liệu xen kẽ màu dòng bên phải) trên nền kem ấm.
 
+## Ảnh chụp minh họa
+
+![Giao diện ex06](../docs/screenshots/ex06.png)
+
 ## Cấu trúc thư mục
 
 ```text
@@ -25,6 +29,12 @@ ex06/
   - Tạo hiệu ứng sọc ngựa vằn (zebra striping) bằng `tbody tr:nth-child(odd)` (`#ffffff`) và `tbody tr:nth-child(even)` (`#fdf8ef`).
 
 ## Cách chạy
+
+`ash
+npx live-server ex06
+# hoặc
+python -m http.server 8000
+`
 
 Mở trực tiếp tệp `ex06/index.html` bằng trình duyệt web hoặc **Live Server**.
 

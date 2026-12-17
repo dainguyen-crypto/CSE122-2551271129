@@ -1,0 +1,12 @@
+{
+  "name": "cse122-2551271129",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bài tập thực hành học phần CSE122 - Thiết kế Web (HTML5, CSS3, JavaScript ES6+)",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "serve": "npx --yes live-server ."
+  },
+  "author": "Nguyen Khac Dai (dainguyen-crypto)",
+  "license": "MIT"
+}

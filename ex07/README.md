@@ -4,6 +4,10 @@
 
 Trang thông tin quảng bá **“Công nghệ dầu gội dưỡng tóc mới — TỎA SÁNG CÙNG DOUBLE RICH”**, trình bày theo bố cục chia cột có đường kẻ dọc ở giữa, kèm ảnh sản phẩm thả nổi và các mục thể lệ tham gia, nhận giải.
 
+## Ảnh chụp minh họa
+
+![Giao diện ex07](../docs/screenshots/ex07.png)
+
 ## Cấu trúc thư mục
 
 ```text
@@ -26,6 +30,12 @@ ex07/
   - Dùng `::before { content: "□ "; }` trước mỗi `<h2>` để tạo ký hiệu ô vuông đầu mục.
 
 ## Cách chạy
+
+`ash
+npx live-server ex07
+# hoặc
+python -m http.server 8000
+`
 
 Mở trực tiếp tệp `ex07/index.html` bằng trình duyệt web hoặc **Live Server**.
 

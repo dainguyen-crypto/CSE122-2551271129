@@ -3,6 +3,10 @@
 Thumbs.db
 desktop.ini
 
+# Dependencies & Logs
+node_modules/
+*.log
+
 # Editor / IDE
 .vscode/
 .idea/

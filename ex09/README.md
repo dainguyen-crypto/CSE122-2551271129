@@ -4,6 +4,10 @@
 
 Trang hồ sơ cá nhân trực tuyến (**Nguyễn Văn An**) được trình bày theo dạng thẻ CV 2 cột: cột trái nền xanh đậm chứa ảnh đại diện chữ tròn tạo bằng CSS và thông tin liên hệ, cột phải nền trắng trình bày giới thiệu, kỹ năng, học vấn và liên kết.
 
+## Ảnh chụp minh họa
+
+![Giao diện ex09](../docs/screenshots/ex09.png)
+
 ## Cấu trúc thư mục
 
 ```text
@@ -23,6 +27,12 @@ ex09/
   - Danh sách kỹ năng `.ky-nang` dùng `display: flex; flex-wrap: wrap; gap: 10px;` tạo các thẻ chip bo tròn `border-radius: 999px`.
 
 ## Cách chạy
+
+`ash
+npx live-server ex09
+# hoặc
+python -m http.server 8000
+`
 
 Mở trực tiếp tệp `ex09/index.html` bằng trình duyệt web hoặc **Live Server**.
 

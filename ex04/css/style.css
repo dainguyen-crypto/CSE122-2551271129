@@ -1,41 +1,92 @@
-body{
-    font-family: Arial, Helvetica, sans-serif;
+:root {
+    --color-blue: #1565c0;
+    --color-red: #c62828;
+    --bg-page: #ffffff;
+    --color-text: #1f2937;
 }
-h1{
-    color: #1565C0;
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    color: var(--color-blue);
     font-size: 26px;
     text-transform: uppercase;
     text-align: center;
+    margin: 0 0 12px;
 }
 
-h1 span{
-    color: #1565C0;
+h1 span {
+    color: var(--color-blue);
     font-size: 0.7em;
     display: block;
-    justify-content: center;
 }
 
-h2{
-    background-color: #1565C0;
-    color:white;
+h2 {
+    background-color: var(--color-blue);
+    color: #ffffff;
     font-size: 15px;
     text-align: right;
-    padding : 5px 10px;
-    margin: 18px 0; 
+    padding: 5px 10px;
+    margin: 18px 0;
 }
-.anh-banner{
+
+.banner-image {
     width: 100%;
     max-height: 280px;
+    height: auto;
     object-fit: cover;
     border-radius: 8px;
     margin: 16px 0;
+    display: block;
+    transition: transform 0.3s ease;
 }
 
-p::first-letter{
-    color : #c62828;
+.banner-image:hover {
+    transform: scale(1.02);
+}
+
+p::first-letter {
+    color: var(--color-red);
     font-size: 3rem;
     font-weight: bold;
     float: left;
     line-height: 0.85;
     padding: 0.1rem 0.35rem 0 0;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .banner-image {
+        max-height: 200px;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-page: #0f172a;
+        --color-text: #e2e8f0;
+    }
 }

@@ -1,9 +1,10 @@
 :root {
-    --nen-khung: #fffde7;
-    --vien-khung: #9e9e9e;
-    --nen-tieu-de: #ffd9e6;
-    --mau-do: #d40000;
-    --mau-xanh: #0033cc;
+    --bg-page: #f5f5f5;
+    --bg-card: #fffde7;
+    --border-card: #9e9e9e;
+    --bg-title: #ffd9e6;
+    --color-red: #d40000;
+    --color-blue: #0033cc;
 }
 
 * {
@@ -17,45 +18,69 @@ body {
     min-height: 100vh;
     padding: 24px 16px;
     margin: 0;
+    background-color: var(--bg-page);
     font-family: "Times New Roman", Times, serif;
 }
 
-.khung-tho {
-    width: 640px;
-    max-width: 100%;
-    margin: auto;
-    background-color: var(--nen-khung);
+main {
+    width: 100%;
+    max-width: 640px;
+}
+
+.poem-card {
+    width: 100%;
+    background-color: var(--bg-card);
     padding: 24px;
-    border: 1px solid var(--vien-khung);
+    border: 1px solid var(--border-card);
     text-align: center;
 }
 
-.khung-tho h1 {
-    color: var(--mau-do);
-    background-color: var(--nen-tieu-de);
+.poem-card h1 {
+    color: var(--color-red);
+    background-color: var(--bg-title);
     font-size: 26px;
     font-weight: bold;
     padding: 6px 0;
     margin: 0 0 20px;
 }
 
-.khung-tho .kho {
+.stanza {
     font-style: italic;
     line-height: 1.7;
     margin: 0;
 }
 
-.khung-tho .xanh {
-    color: var(--mau-xanh);
+.stanza-blue {
+    color: var(--color-blue);
 }
 
-.khung-tho .do {
-    color: var(--mau-do);
+.stanza-red {
+    color: var(--color-red);
 }
 
-.khung-tho hr {
-    width: 55%;
+.poem-card hr {
+    width: min(352px, 55%);
     border: none;
-    border-top: 1px solid var(--mau-xanh);
+    border-top: 1px solid var(--color-blue);
     margin: 18px auto;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 16px 12px;
+    }
+
+    .poem-card {
+        padding: 18px 14px;
+    }
+
+    .poem-card h1 {
+        font-size: 22px;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-page: #111827;
+    }
 }

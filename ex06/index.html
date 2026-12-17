@@ -3,25 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bai 6</title>
+    <meta name="description" content="Bài 06 - Bảng danh sách 8 món ngon Hà Nội truyền thống trình bày theo bố cục 2 cột.">
+    <title>Bài 06: Các món ngon Hà Nội</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1>Các món ngon Hà Nội</h1>
-    <div class="bo-cuc">
-        <div>
-            <img src="images/Bat.gif" alt="Con dơi">
+    <header>
+        <h1>Các món ngon Hà Nội</h1>
+    </header>
+    <main class="food-layout">
+        <div class="media-column">
+            <img src="images/Bat.gif" alt="Minh họa ẩm thực Hà Nội" width="168" height="163">
         </div>
-        <div>
+        <section>
             <table>
+                <caption>Danh sách các món ngon Hà Nội</caption>
                 <thead>
-                    <th>STT</th>
-                    <th>Tên món ăn</th>
+                    <tr>
+                        <th scope="col">STT</th>
+                        <th scope="col">Tên món ăn</th>
+                    </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td>1</td>
-                        <td>Bánh cuốn Thành Trì</td>
+                        <td>Bánh cuốn Thanh Trì</td>
                     </tr>
                     <tr>
                         <td>2</td>
@@ -53,7 +60,7 @@
                     </tr>
                 </tbody>
             </table>
-        </div>
-    </div>
+        </section>
+    </main>
 </body>
 </html>

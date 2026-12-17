@@ -1,0 +1,97 @@
+/* ============ BÀI 20: PHÒNG THÍ NGHIỆM HIỆU ỨNG ẢNH ============ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background: #05080c;
+  color: #e5e7eb;
+  min-height: 100vh;
+  padding: 30px 16px 60px;
+  text-align: center;
+}
+
+/* Chỉ dành cho máy đọc màn hình: vẫn tồn tại trong DOM nhưng không hiển thị */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* SVG chỉ để định nghĩa <filter>, không chiếm chỗ trên trang.
+   KHÔNG dùng display:none -> một số trình duyệt mất luôn bộ lọc. */
+.svg-defs {
+  position: absolute;
+  width: 0; height: 0;
+  overflow: hidden;
+}
+
+/* ===== 1. KHUNG TRƯNG BÀY ẢNH ===== */
+.photo-frame {
+  width: 460px;
+  max-width: 100%;
+  margin: 0 auto 26px;
+  background: #1c2226;
+  border-radius: 12px;
+  padding: 26px 22px 22px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .55);
+}
+
+.fx-image {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #2b3238;
+}
+
+/* --- Chữ nghệ thuật "Special For You": gradient cắt theo nét chữ --- */
+.art-caption {
+  margin-top: 16px;
+  font-size: 26px;
+  font-style: italic;
+  font-weight: 700;
+  background: linear-gradient(90deg, #8a5a00, #ffd700, #fff4b8, #d4a017, #8a5a00);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ===== 2. THANH NÚT 13 HIỆU ỨNG ===== */
+.button-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 640px;
+  margin: 0 auto 20px;
+}
+.fx-btn {
+  background: #2b3238;
+  color: #d1d5db;
+  border: 1px solid #3b444c;
+  border-radius: 8px;
+  padding: 9px 15px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.fx-btn:hover { background: #3b444c; }
+/* Nút đang được chọn: xanh sáng theo đề bài */
+.fx-btn.active {
+  background: #0d6efd;
+  border-color: #0d6efd;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 520px) {
+  .photo-frame { padding: 18px 14px; }
+  .fx-image    { width: 100%; height: auto; }
+  .art-caption { font-size: 21px; }
+}

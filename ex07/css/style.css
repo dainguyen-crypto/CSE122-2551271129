@@ -1,3 +1,12 @@
+:root {
+    --color-red: #c8102e;
+    --bg-sub-banner: #fbe3e8;
+    --bg-page: #efefef;
+    --bg-card: #ffffff;
+    --color-divider: #cccccc;
+    --color-text: #1f2937;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -5,73 +14,70 @@
 }
 
 body {
-    font-family: 'Times New Roman', Times, serif;
-    background-color: #EFEFEF;
-    padding: 40px 0;
+    font-family: "Times New Roman", Times, serif;
+    background-color: var(--bg-page);
+    color: var(--color-text);
+    padding: 40px 16px;
 }
 
-/* Khung trang */
-.khung-km {
-    width: 860px;
+.promo-card {
+    width: 100%;
+    max-width: 860px;
     margin: 0 auto;
-    background-color: #FFFFFF;
+    background-color: var(--bg-card);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
 }
 
-/* Dải tiêu đề chính */
-.khung-km header {
-    background-color: #C8102E;
-    color: #FFFFFF;
+.promo-card header {
+    background-color: var(--color-red);
+    color: #ffffff;
     padding: 14px;
     text-align: center;
 }
 
-.khung-km header h1 {
+.promo-card header h1 {
     font-size: 22px;
     font-style: italic;
 }
 
-/* Dải tiêu đề phụ */
-.dai-phu {
-    background-color: #FBE3E8;
-    color: #C8102E;
+.sub-banner {
+    background-color: var(--bg-sub-banner);
+    color: var(--color-red);
     font-weight: bold;
     padding: 7px;
     text-align: center;
 }
 
-/* Thân 2 cột với đường kẻ phân cách */
-.than-bai {
+.promo-body {
     display: grid;
-    grid-template-columns: 1fr 1px 1fr;
+    grid-template-columns: 1fr 1fr;
     padding: 20px;
 }
 
-.ket-vo {
-    background-color: #CCCCCC;
-}
-
-.cot {
+.col-left,
+.col-right {
     padding: 0 15px;
 }
 
-/* Ảnh sản phẩm nổi gốc phải */
-.anh-sp {
+.col-left {
+    border-right: 1px solid var(--color-divider);
+}
+
+.product-image {
     float: right;
-    width: 200px;
+    width: 140px;
+    max-width: 100%;
+    height: auto;
     margin: 0 0 10px 15px;
 }
 
-/* Các đề mục nhỏ */
-.cot h2,
-.nhan-giai h2 {
-    color: #C8102E;
+.promo-body h2 {
+    color: var(--color-red);
     font-size: 15px;
     margin: 12px 0 6px;
 }
 
-.cot h2::before,
-.nhan-giai h2::before {
+.promo-body h2::before {
     content: "□ ";
 }
 
@@ -86,7 +92,31 @@ li {
     text-align: justify;
 }
 
-/* Cách thức nhận giải: tự xếp vào hàng 2, cột 1 (không tràn) */
-.nhan-giai {
-    padding: 10px 15px;
+@media (max-width: 720px) {
+    .promo-body {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .col-left {
+        border-right: none;
+        border-bottom: 1px solid var(--color-divider);
+        padding-bottom: 12px;
+    }
+
+    .col-left,
+    .col-right {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-page: #111827;
+        --bg-card: #1e293b;
+        --color-text: #e2e8f0;
+        --color-divider: #334155;
+    }
 }

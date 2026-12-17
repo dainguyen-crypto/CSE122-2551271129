@@ -1,3 +1,15 @@
+:root {
+    --color-primary: #0f766e;
+    --color-primary-hover: #0d625b;
+    --bg-page: #efefef;
+    --bg-card: #ffffff;
+    --color-text: #333333;
+    --color-label: #334155;
+    --color-border: #cbd5e1;
+    --bg-reset: #e2e8f0;
+    --bg-reset-hover: #cbd5e1;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -7,108 +19,104 @@
 body {
     font-family: Arial, sans-serif;
     font-size: 14px;
-    background-color: #EFEFEF;
-    color: #333333;
-    padding: 40px 0;
+    background-color: var(--bg-page);
+    color: var(--color-text);
+    padding: 40px 16px;
 }
 
-/* Khung thẻ Form */
-.the-form {
-    width: 660px;
+.form-card {
+    width: 100%;
+    max-width: 660px;
     margin: 0 auto;
     border-radius: 12px;
-    background-color: #FFFFFF;
+    background-color: var(--bg-card);
     overflow: hidden;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
 }
 
-/* Đầu thẻ Form */
-.the-form header {
-    background-color: #0f766e;
-    color: #FFFFFF;
+.form-card header {
+    background-color: var(--color-primary);
+    color: #ffffff;
     padding: 20px 26px;
 }
 
-.the-form header h1 {
+.form-card header h1 {
     font-size: 22px;
     margin-bottom: 6px;
 }
 
-.the-form header p {
+.form-card header p {
     font-size: 14px;
-    color: #D8EDE9;
+    color: #d8ede9;
 }
 
-/* Thân form */
-.the-form form {
+.form-card form {
     padding: 22px 26px 28px;
 }
 
-/* Hàng 2 cột ngang nhau */
-.dong-2-cot {
+.form-row-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
 }
 
-.o-nhap {
+.form-group {
     margin-bottom: 18px;
 }
 
-.o-nhap label {
+.form-group label {
     display: block;
     font-weight: bold;
-    color: #334155;
+    color: var(--color-label);
     margin-bottom: 6px;
 }
 
-.o-nhap input,
-.o-nhap select,
-.o-nhap textarea {
+.form-group input,
+.form-group select,
+.form-group textarea {
     width: 100%;
     padding: 10px 12px;
     font-size: 14px;
-    border: 1px solid #CBD5E1;
+    border: 1px solid var(--color-border);
     border-radius: 6px;
-    background-color: #FFFFFF;
-    color: #333333;
+    background-color: var(--bg-card);
+    color: var(--color-text);
 }
 
-.o-nhap textarea {
+.form-group textarea {
     resize: vertical;
 }
 
-.o-nhap input:focus,
-.o-nhap select:focus,
-.o-nhap textarea:focus {
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
     outline: none;
-    border-color: #0f766e;
+    border-color: var(--color-primary);
 }
 
-/* Hàng checkbox */
-.dong-checkbox {
+.form-checkbox {
+    display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 8px;
     margin-bottom: 20px;
 }
 
-.dong-checkbox input[type="checkbox"] {
+.form-checkbox input[type="checkbox"] {
     width: 16px;
     height: 16px;
 }
 
-.dong-checkbox label {
-    color: #334155;
+.form-checkbox label {
+    color: var(--color-label);
 }
 
-/* Hàng nút bấm */
-.dong-nut {
+.form-actions {
     display: flex;
     gap: 12px;
 }
 
-.nut-gui,
-.nut-lai {
+.btn-submit,
+.btn-reset {
     padding: 11px 22px;
     font-size: 15px;
     border: none;
@@ -116,12 +124,47 @@ body {
     cursor: pointer;
 }
 
-.nut-gui {
-    background-color: #0f766e;
-    color: #FFFFFF;
+.btn-submit {
+    background-color: var(--color-primary);
+    color: #ffffff;
 }
 
-.nut-lai {
-    background-color: #e2e8f0;
-    color: #334155;
+.btn-submit:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.btn-reset {
+    background-color: var(--bg-reset);
+    color: var(--color-label);
+}
+
+.btn-reset:hover {
+    background-color: var(--bg-reset-hover);
+}
+
+@media (max-width: 600px) {
+    .form-row-2 {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-card form {
+        padding: 18px 16px 22px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-page: #0f172a;
+        --bg-card: #1e293b;
+        --color-text: #e2e8f0;
+        --color-label: #cbd5e1;
+        --color-border: #334155;
+        --bg-reset: #334155;
+        --bg-reset-hover: #475569;
+    }
 }

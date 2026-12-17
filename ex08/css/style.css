@@ -1,3 +1,14 @@
+:root {
+    --color-blue: #1668c1;
+    --bg-page: #efefef;
+    --bg-card: #ffffff;
+    --bg-nav: #f7fafd;
+    --bg-nav-hover: #e4eef8;
+    --color-text: #333333;
+    --color-muted: #777777;
+    --color-divider: #cccccc;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -11,75 +22,69 @@ html {
 body {
     font-family: Arial, sans-serif;
     font-size: 14px;
-    background-color: #EFEFEF;
-    padding: 30px 0;
-    color: #333333;
+    background-color: var(--bg-page);
+    padding: 30px 16px;
+    color: var(--color-text);
 }
 
-/* Khung trang trắng có bóng */
-.khung-trang {
-    width: 940px;
+.page-shell {
+    width: 100%;
+    max-width: 940px;
     margin: 0 auto;
-    background-color: #FFFFFF;
+    background-color: var(--bg-card);
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
 }
 
-/* Đầu trang */
-.dau-trang {
+.page-header {
     padding: 18px 20px;
-    border-bottom: 3px solid #1668C1;
+    border-bottom: 3px solid var(--color-blue);
 }
 
-.dau-trang h1 {
-    color: #1668C1;
+.page-header h1 {
+    color: var(--color-blue);
     font-size: 24px;
 }
 
-/* Bố cục 2 vùng: menu 210px + nội dung */
-.than-trang {
+.page-body {
     display: grid;
     grid-template-columns: 210px 1fr;
 }
 
-/* Menu dọc bên trái */
-.menu-trai {
-    background-color: #F7FAFD;
+.side-nav {
+    background-color: var(--bg-nav);
     padding: 15px 0;
-    min-height: 600px;
 }
 
-.menu-trai .nhan-de {
-    color: #999999;
+.nav-label {
+    color: var(--color-muted);
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 1px;
     padding: 0 20px 10px;
 }
 
-.menu-trai ul {
+.side-nav ul {
     list-style: none;
 }
 
-.menu-trai li a {
+.side-nav li a {
     display: block;
-    padding: 6px 20px;
-    color: #1668C1;
+    padding: 8px 20px;
+    color: var(--color-blue);
     text-decoration: none;
 }
 
-.menu-trai li a:hover {
-    background-color: #E4EEF8;
+.side-nav li a:hover {
+    background-color: var(--bg-nav-hover);
 }
 
-/* Vùng nội dung chính */
-.noi-dung {
+.main-content {
     padding: 15px 20px;
 }
 
-/* Thanh tiêu đề chuyên mục */
-.bar-muc {
-    background-color: #1668C1;
-    color: #FFFFFF;
+.section-bar {
+    background-color: var(--color-blue);
+    color: #ffffff;
     font-size: 15px;
     font-weight: normal;
     padding: 7px 12px;
@@ -87,31 +92,94 @@ body {
     margin: 15px 0 10px;
 }
 
-/* Bài viết ngắn */
-.noi-dung article {
+.main-content article {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    gap: 15px;
     padding: 10px 0;
-    border-bottom: 1px dashed #CCCCCC;
-    overflow: hidden;
+    border-bottom: 1px dashed var(--color-divider);
 }
 
-.noi-dung article h3 {
+.article-text {
+    flex: 1;
+}
+
+.main-content article h3 {
     font-size: 15px;
     margin-bottom: 6px;
 }
 
-.noi-dung article h3 a {
-    color: #1668C1;
+.main-content article h3 a {
+    color: var(--color-blue);
     text-decoration: none;
 }
 
-.noi-dung article p {
+.main-content article p {
     line-height: 1.5;
     text-align: justify;
 }
 
-/* Ảnh minh họa thu nhỏ nổi bên phải */
-.anh-nho {
-    float: right;
-    width: 140px;
-    margin: 0 0 8px 15px;
+.thumb-image {
+    width: 120px;
+    height: auto;
+    flex-shrink: 0;
+    border-radius: 4px;
+}
+
+.back-to-top {
+    text-align: right;
+    margin: 8px 0 4px;
+    font-size: 13px;
+}
+
+.back-to-top a {
+    color: var(--color-blue);
+    text-decoration: none;
+}
+
+.back-to-top a:hover {
+    text-decoration: underline;
+}
+
+.page-footer {
+    border-top: 1px solid var(--color-divider);
+    text-align: center;
+    padding: 12px 20px;
+    font-size: 13px;
+    color: var(--color-muted);
+}
+
+@media (max-width: 768px) {
+    .page-body {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content article {
+        flex-direction: column;
+    }
+
+    .thumb-image {
+        width: 100%;
+        max-width: 220px;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-page: #0f172a;
+        --bg-card: #1e293b;
+        --bg-nav: #162032;
+        --bg-nav-hover: #25344d;
+        --color-text: #e2e8f0;
+        --color-muted: #94a3b8;
+        --color-divider: #334155;
+    }
+
+    .side-nav li a,
+    .main-content article h3 a,
+    .back-to-top a,
+    .page-header h1 {
+        color: #60a5fa;
+    }
 }

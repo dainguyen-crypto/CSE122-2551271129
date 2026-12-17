@@ -10,62 +10,62 @@
 </head>
 <body>
   <main>
-    <form class="the-dk" id="form-dang-ky" novalidate>
-      <header class="tieu-de-form">
+    <form class="signup-card" id="signup-form" novalidate>
+      <header class="form-header">
         <h1>Đăng ký tài khoản</h1>
         <p>Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
       </header>
 
-      <div class="nhom-truong">
-        <label for="ho-ten">Họ và tên</label>
+      <div class="field-group">
+        <label for="full-name">Họ và tên</label>
         <input
           type="text"
-          id="ho-ten"
-          name="hoTen"
+          id="full-name"
+          name="fullName"
           autocomplete="name"
-          aria-describedby="tb-ho-ten"
+          aria-describedby="error-full-name"
           required
         >
-        <div class="tb" id="tb-ho-ten" aria-live="polite"></div>
+        <div class="field-error" id="error-full-name" aria-live="polite"></div>
       </div>
 
-      <div class="nhom-truong">
+      <div class="field-group">
         <label for="email">Email</label>
         <input
           type="email"
           id="email"
           name="email"
           autocomplete="email"
-          aria-describedby="tb-email"
+          aria-describedby="error-email"
           required
         >
-        <div class="tb" id="tb-email" aria-live="polite"></div>
+        <div class="field-error" id="error-email" aria-live="polite"></div>
       </div>
 
-      <div class="nhom-truong">
-        <label for="mat-khau">Mật khẩu</label>
+      <div class="field-group">
+        <label for="password">Mật khẩu</label>
         <input
           type="password"
-          id="mat-khau"
-          name="matKhau"
+          id="password"
+          name="password"
           autocomplete="new-password"
-          aria-describedby="tb-mat-khau"
+          aria-describedby="error-password"
           required
         >
-        <div class="tb" id="tb-mat-khau" aria-live="polite"></div>
+        <div class="field-error" id="error-password" aria-live="polite"></div>
       </div>
 
-      <div class="nhom-truong">
-        <label for="xac-nhan-mat-khau">Xác nhận mật khẩu</label>
+      <div class="field-group">
+        <label for="confirm-password">Xác nhận mật khẩu</label>
         <input
           type="password"
-          id="xac-nhan-mat-khau"
-          name="xacNhanMatKhau"
+          id="confirm-password"
+          name="confirmPassword"
           autocomplete="new-password"
-          aria-describedby="tb-xac-nhan"
+          aria-describedby="error-confirm"
           required
         >
-        <div class="tb" id="tb-xac-nhan" aria-live="polite"></div>
+        <div class="field-error" id="error-confirm" aria-live="polite"></div>
       </div>
 
       <button type="submit">Đăng ký</button>

@@ -1,34 +1,34 @@
 /* ============ BÀI 16: TO-DO LIST ============ */
 
 /* ----- MẢNG TRẠNG THÁI: dữ liệu duy nhất, giao diện chỉ là "bản vẽ" ----- */
-const danhSach = [
+const tasks = [
   { text: "Đọc chương HTML5 cơ bản", done: true  },
   { text: "Làm bài tập CSS Grid",    done: false },
   { text: "Quay video OBS nộp bài",  done: false }
 ];
 
-const formEl    = document.getElementById("form-viec");
-const inputEl   = document.getElementById("input-viec");
-const errorEl   = document.getElementById("loi-nhap");
-const listEl    = document.getElementById("danh-sach-viec");
-const counterEl = document.getElementById("chan-trang");
+const formEl    = document.getElementById("todo-form");
+const inputEl   = document.getElementById("new-task");
+const errorEl   = document.getElementById("input-error");
+const listEl    = document.getElementById("task-list");
+const counterEl = document.getElementById("counter");
 
 /* ----- Tạo 1 phần tử <li> từ 1 công việc ----- */
-function taoDong(congViec, index) {
+function createItem(task, index) {
   const li = document.createElement("li");
-  li.className = congViec.done ? "cong-viec hoan-thanh" : "cong-viec";
+  li.className = task.done ? "todo-item done" : "todo-item";
   li.dataset.index = index;                    // lưu vị trí trong mảng
 
   const box = document.createElement("span");
-  box.className = "o-kiem";
+  box.className = "checkbox";
 
   const title = document.createElement("span");
-  title.className = "ten-viec";
-  title.textContent = congViec.text;           // textContent: an toàn với "<" ">"
+  title.className = "title";
+  title.textContent = task.text;           // textContent: an toàn với "<" ">"
 
   const removeBtn = document.createElement("button");
   removeBtn.type = "button";
-  removeBtn.className = "nut-xoa";
+  removeBtn.className = "delete-btn";
   removeBtn.textContent = "Xoá";
 
   li.append(box, title, removeBtn);
@@ -36,29 +36,29 @@ function taoDong(congViec, index) {
 }
 
 /* ----- VẼ LẠI toàn bộ danh sách + bộ đếm ----- */
-function veLai() {
+function render() {
   listEl.replaceChildren();
 
-  if (danhSach.length === 0) {
+  if (tasks.length === 0) {
     const empty = document.createElement("li");
-    empty.className = "trong";
+    empty.className = "empty";
     empty.textContent = "Chưa có việc nào. Thêm việc mới nhé!";
     listEl.appendChild(empty);
   } else {
-    danhSach.forEach((congViec, index) => listEl.appendChild(taoDong(congViec, index)));
+    tasks.forEach((task, index) => listEl.appendChild(createItem(task, index)));
   }
 
-  demViec();
+  updateCounter();
 }
 
 /* ----- Tự động đếm số việc CHƯA hoàn thành ----- */
-function demViec() {
-  const conLai = danhSach.filter((congViec) => !congViec.done).length;
-  counterEl.textContent = `Còn ${conLai} việc chưa hoàn thành`;
+function updateCounter() {
+  const remaining = tasks.filter((task) => !task.done).length;
+  counterEl.textContent = `Còn ${remaining} việc chưa hoàn thành`;
 }
 
 /* ----- Ẩn dòng báo lỗi khi người dùng nhập hợp lệ ----- */
-function anLoi() {
+function clearError() {
   errorEl.hidden = true;
   errorEl.textContent = "";
 }
@@ -75,28 +75,28 @@ formEl.addEventListener("submit", (event) => {
     return;
   }
 
-  anLoi();
-  danhSach.push({ text, done: false });
+  clearError();
+  tasks.push({ text, done: false });
   inputEl.value = "";                          // xoá trắng ô nhập
   inputEl.focus();
-  veLai();
+  render();
 });
 
 /* ----- ĐÁNH DẤU / XOÁ: gắn 1 listener cho cả ul (event delegation) ----- */
 listEl.addEventListener("click", (event) => {
-  const item = event.target.closest(".cong-viec");
+  const item = event.target.closest(".todo-item");
   if (!item) return;                           // click vào dòng trống -> bỏ qua
 
   const index = Number(item.dataset.index);
 
-  if (event.target.closest(".nut-xoa")) {
-    danhSach.splice(index, 1);                 // xoá khỏi mảng -> vẽ lại số thứ tự
+  if (event.target.closest(".delete-btn")) {
+    tasks.splice(index, 1);                 // xoá khỏi mảng -> vẽ lại số thứ tự
   } else {
-    danhSach[index].done = !danhSach[index].done;
+    tasks[index].done = !tasks[index].done;
   }
 
-  veLai();
+  render();
 });
 
 /* ----- Khởi động ----- */
-veLai();
+render();

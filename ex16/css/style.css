@@ -25,7 +25,7 @@ body {
 }
 
 /* ===== Khung ứng dụng ===== */
-.ung-dung {
+.app {
   width: 600px;
   max-width: 100%;
   background: #ffffff;
@@ -35,22 +35,22 @@ body {
 }
 
 /* ===== Thanh tiêu đề ===== */
-.ung-dung > header {
+.app > header {
   background: #6d28d9;
   color: #ffffff;
   padding: 18px 24px;
 }
-.ung-dung > header h1 { font-size: 22px; }
-.ung-dung > header p  { font-size: 13px; opacity: .85; margin-top: 4px; }
+.app > header h1 { font-size: 22px; }
+.app > header p  { font-size: 13px; opacity: .85; margin-top: 4px; }
 
 /* ===== Thanh nhập liệu ===== */
-.thanh-nhap {
+.add-bar {
   display: flex;
   gap: 10px;
   padding: 18px 24px;
   border-bottom: 1px solid #ede9fe;
 }
-.thanh-nhap input {
+.add-bar input {
   flex: 1;
   min-width: 0;
   padding: 11px 14px;
@@ -61,12 +61,12 @@ body {
   font-family: inherit;
   font-size: 15px;
 }
-.thanh-nhap input:focus {
+.add-bar input:focus {
   outline: none;
   border-color: #6d28d9;
   box-shadow: 0 0 0 3px rgba(109, 40, 217, .15);
 }
-.thanh-nhap button {
+.add-bar button {
   background: #6d28d9;
   color: #ffffff;
   border: none;
@@ -78,36 +78,36 @@ body {
   cursor: pointer;
   transition: background .15s ease;
 }
-.thanh-nhap button:hover { background: #5b21b6; }
+.add-bar button:hover { background: #5b21b6; }
 
 /* ===== Dòng báo lỗi ô nhập ===== */
-.thong-bao-loi {
+.error-note {
   padding: 0 24px 14px;
   font-size: 13px;
   color: #b91c1c;
 }
-.thong-bao-loi[hidden] { display: none; }
+.error-note[hidden] { display: none; }
 
 /* ===== Danh sách ===== */
-.danh-sach { list-style: none; }
+.task-list { list-style: none; }
 
-.cong-viec {
+.todo-item {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 14px 24px;
   border-bottom: 1px dashed #ede9fe;
   cursor: pointer;
-  animation: xuat-hien .25s ease;
+  animation: slide-in .25s ease;
 }
-@keyframes xuat-hien {
+@keyframes slide-in {
   from { opacity: 0; transform: translateY(-6px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.cong-viec:hover { background: #faf8ff; }
+.todo-item:hover { background: #faf8ff; }
 
 /* Ô vuông đánh dấu: chỉ là khối trình bày, JS mới gắn hành vi */
-.o-kiem {
+.checkbox {
   width: 22px;
   height: 22px;
   flex: 0 0 auto;
@@ -116,8 +116,8 @@ body {
   position: relative;
 }
 /* Khi hoàn thành: tô màu chủ đạo + vẽ dấu tích bằng 2 cạnh viền xoay 45 độ */
-.cong-viec.hoan-thanh .o-kiem        { background: #6d28d9; }
-.cong-viec.hoan-thanh .o-kiem::after {
+.todo-item.done .checkbox        { background: #6d28d9; }
+.todo-item.done .checkbox::after {
   content: "";
   position: absolute;
   left: 6px; top: 2px;
@@ -127,14 +127,14 @@ body {
   transform: rotate(45deg);
 }
 
-.ten-viec { flex: 1; font-size: 15px; color: #111827; }
-.cong-viec.hoan-thanh .ten-viec {
+.title { flex: 1; font-size: 15px; color: #111827; }
+.todo-item.done .title {
   text-decoration: line-through;
   color: #9ca3af;
 }
 
 /* ===== Nút Xoá ===== */
-.nut-xoa {
+.delete-btn {
   background: #fde2e2;
   color: #b91c1c;
   border: none;
@@ -145,10 +145,10 @@ body {
   cursor: pointer;
   transition: background .15s ease;
 }
-.nut-xoa:hover { background: #fbcaca; }
+.delete-btn:hover { background: #fbcaca; }
 
 /* ===== Dòng trống ===== */
-.trong {
+.empty {
   padding: 24px;
   text-align: center;
   color: #9ca3af;
@@ -157,7 +157,7 @@ body {
 }
 
 /* ===== Chân trang ===== */
-.chan-trang {
+.counter {
   padding: 14px 24px;
   font-size: 13px;
   color: #6b7280;
@@ -167,10 +167,10 @@ body {
 /* ===== RESPONSIVE ===== */
 @media (max-width: 480px) {
   body { padding: 24px 12px; }
-  .ung-dung { width: 100%; }
-  .ung-dung > header { padding: 16px; }
-  .thanh-nhap  { flex-direction: column; padding: 14px 16px; }
-  .thanh-nhap button { padding: 11px; }
-  .cong-viec   { padding: 12px 16px; gap: 10px; }
-  .chan-trang  { padding: 12px 16px; }
+  .app { width: 100%; }
+  .app > header { padding: 16px; }
+  .add-bar  { flex-direction: column; padding: 14px 16px; }
+  .add-bar button { padding: 11px; }
+  .todo-item   { padding: 12px 16px; gap: 10px; }
+  .counter  { padding: 12px 16px; }
 }

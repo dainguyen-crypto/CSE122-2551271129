@@ -1,10 +1,52 @@
 /* ============ BÀI 17: FORM VALIDATION ============ */
 
+/* ----- Design tokens: mọi màu/size chỉ khai báo một lần ở đây ----- */
+:root {
+  --bg: #fff7ed;
+  --surface: #ffffff;
+  --primary: #c2410c;
+  --primary-strong: #9a3412;
+  --primary-soft: #fed7aa;
+  --on-primary: #ffffff;
+  --text: #111827;
+  --text-label: #374151;
+  --text-muted: #6b7280;
+  --border: #d1d5db;
+  --border-focus: #9a3412;
+  --ok: #16a34a;
+  --err: #dc2626;
+  --err-bg: #fef2f2;
+  --shadow: 0 12px 30px rgba(194, 65, 12, .08);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+/* ----- Bản tối: chỉ đổi giá trị token, không đụng vào rule bên dưới ----- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1008;
+    --surface: #241a12;
+    --primary: #fb923c;
+    --primary-strong: #fdba74;
+    --primary-soft: #4a2c14;
+    --on-primary: #1a1008;
+    --text: #f5f0ea;
+    --text-label: #d6ccc2;
+    --text-muted: #a89f95;
+    --border: #4a3b2e;
+    --border-focus: #fb923c;
+    --ok: #4ade80;
+    --err: #f87171;
+    --err-bg: #3a1414;
+    --shadow: 0 12px 30px rgba(0, 0, 0, .5);
+  }
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
   font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-  background: #fff7ed;
+  background: var(--bg);
   min-height: 100vh;
   display: flex;
   justify-content: center;
@@ -16,15 +58,15 @@ body {
 .signup-card {
   width: 560px;
   max-width: 100%;
-  background: #ffffff;
-  border: 1px solid #fed7aa;
-  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--primary-soft);
+  border-radius: var(--radius);
   padding: 26px 30px 30px;
-  box-shadow: 0 12px 30px rgba(194, 65, 12, .08);
+  box-shadow: var(--shadow);
 }
 
-.form-header h1 { color: #c2410c; font-size: 26px; margin-bottom: 4px; }
-.form-header p  { color: #6b7280; font-size: 14px; margin-bottom: 22px; }
+.form-header h1 { color: var(--primary); font-size: 26px; margin-bottom: 4px; }
+.form-header p  { color: var(--text-muted); font-size: 14px; margin-bottom: 22px; }
 
 /* ===== Từng trường ===== */
 .field-group { margin-bottom: 14px; }
@@ -33,7 +75,7 @@ body {
   display: block;
   font-weight: 700;
   font-size: 14px;
-  color: #374151;
+  color: var(--text-label);
   margin-bottom: 6px;
 }
 
@@ -42,17 +84,17 @@ body {
   padding: 11px 14px;
   font-family: inherit;
   font-size: 15px;
-  color: #111827;
-  border: 2px solid #d1d5db;
-  border-radius: 8px;
-  background: #ffffff;
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
   transition: border-color .18s ease, background-color .18s ease;
 }
-.field-group input:focus { outline: none; border-color: #9a3412; }
+.field-group input:focus { outline: none; border-color: var(--border-focus); }
 
 /* --- Trạng thái SAI / ĐÚNG: JS gắn lớp, CSS lo phần nhìn --- */
-.field-group input.invalid { border: 2px solid #dc2626; background: #fef2f2; }
-.field-group input.valid   { border: 2px solid #16a34a; }
+.field-group input.invalid { border: 2px solid var(--err); background: var(--err-bg); }
+.field-group input.valid   { border: 2px solid var(--ok); }
 
 /* ===== Dòng thông báo dưới ô nhập ===== */
 .field-error {
@@ -61,16 +103,16 @@ body {
   margin-top: 5px;
   color: transparent;
 }
-.field-error.valid   { color: #16a34a; }
-.field-error.invalid { color: #dc2626; }
+.field-error.valid   { color: var(--ok); }
+.field-error.invalid { color: var(--err); }
 
 /* ===== Nút Đăng ký ===== */
 .signup-card > button {
   width: 100%;
-  background: #c2410c;
-  color: #ffffff;
+  background: var(--primary);
+  color: var(--on-primary);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   padding: 13px;
   font-family: inherit;
   font-size: 16px;
@@ -79,11 +121,31 @@ body {
   margin-top: 6px;
   transition: background .15s ease;
 }
-.signup-card > button:hover  { background: #9a3412; }
+.signup-card > button:hover  { background: var(--primary-strong); }
 .signup-card > button:active { transform: translateY(1px); }
 
+/* Vòng viền bàn phím: chỉ hiện khi Tab, không hiện khi click chuột */
+.field-group input:focus-visible,
+.signup-card > button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 /* ===== RESPONSIVE ===== */
+/* Breakpoint 1: màn hẹp vừa — biểu mẫu chiếm hết chiều ngang */
+@media (max-width: 700px) {
+  body { padding: 24px 12px; }
+}
+
+/* Breakpoint 2: màn điện thoại — giảm đệm trong khung */
 @media (max-width: 480px) {
   body         { padding: 16px 10px; }
   .signup-card { padding: 20px 16px 22px; }
+}
+
+/* Người dùng tắt hiệu ứng chuyển động -> bỏ transition, giữ nguyên bố cục */
+@media (prefers-reduced-motion: reduce) {
+  .field-group input,
+  .signup-card > button { transition: none; }
+  .signup-card > button:active { transform: none; }
 }

@@ -1,0 +1,78 @@
+/* ============ BÀI 18: BÔNG ĐIÊN ĐIỂN ============ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  /* KHÔNG dùng Georgia: font này hiển thị dấu tiếng Việt bị lệch */
+  font-family: "Times New Roman", "Nimbus Roman", serif;
+  background: #fffdf6;
+  color: #1f2937;
+  line-height: 1.65;
+  padding: 34px 16px;
+}
+
+.article-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ===== 1. TIÊU ĐỀ 2 DÒNG ===== */
+h1 {
+  color: #e65100;
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+/* span là con -> xuống dòng riêng, nhỏ hơn, nét thường */
+h1 span {
+  display: block;
+  font-size: .6em;       /* = 18px, tự theo cỡ của h1 */
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* ===== 2. KHUNG BÀI BÁO: LƯỚI 2 CỘT ===== */
+.article-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;    /* ảnh không bị kéo giãn theo chiều cao cột text */
+}
+
+.article-body p { margin-bottom: 14px; text-align: justify; }
+
+/* --- Drop cap: CHỈ áp dụng cho đoạn văn đầu tiên --- */
+.article-body p:first-of-type::first-letter {
+  float: left;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #e65100;
+  line-height: .8;
+  padding: 4px 8px 0 0;
+}
+
+.photo-col img {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+  background: #f5efe4;   /* màu chờ khi ảnh chưa tải kịp */
+}
+
+/* ===== 3. HỘP PHỤ "HƯƠNG VỊ MIỀN NAM" ===== */
+.southern-flavors {
+  margin-top: 26px;
+  padding: 16px 22px 20px;
+  border: 2px solid #2e7d32;
+  border-radius: 8px;
+  background: #f4fbf4;
+}
+.southern-flavors h2 {
+  color: #2e7d32;
+  font-size: 19px;
+  font-style: italic;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.southern-flavors li { margin-bottom: 7px; }

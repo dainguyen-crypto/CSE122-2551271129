@@ -207,3 +207,10 @@ body {
     margin-top: 4px;
   }
 }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mau-nen-trang: #0f172a;
+    --mau-hoa-tiet: #1e293b;
+  }
+}

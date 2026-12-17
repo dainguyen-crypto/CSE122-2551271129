@@ -153,3 +153,9 @@ body {
     font-size: 26px;
   }
 }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page-bg: #0f172a;
+  }
+}

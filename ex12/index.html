@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bài 12 - Ứng dụng In lịch tờ bloc theo Ngày, Tháng, Năm với lời chào tự động theo giờ hệ thống.">
   <title>Bài 12: Ứng dụng In lịch tờ theo Ngày - Tháng - Năm</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
 </head>
 <body>
   <main class="khung-bai">
@@ -34,6 +34,7 @@
           max="31"
           step="1"
           inputmode="numeric"
+          aria-describedby="loi-nhap"
           required
         >
       </div>
@@ -49,6 +50,7 @@
           max="12"
           step="1"
           inputmode="numeric"
+          aria-describedby="loi-nhap"
           required
         >
       </div>
@@ -64,6 +66,7 @@
           max="9999"
           step="1"
           inputmode="numeric"
+          aria-describedby="loi-nhap"
           required
         >
       </div>
@@ -71,7 +74,9 @@
       <button class="nut-in-lich" type="submit">In lịch</button>
     </form>
 
-    <p class="thong-bao-loi" id="loi-nhap" role="alert" aria-live="assertive" hidden></p>
+    <p class="thong-bao-loi" id="loi-nhap" role="alert" aria-live="assertive" aria-atomic="true" hidden></p>
   </main>
+
+  <script src="js/script.js" defer></script>
 </body>
 </html>

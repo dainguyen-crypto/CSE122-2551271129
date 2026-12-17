@@ -1,11 +1,33 @@
 /* ============ BÀI 16: TO-DO LIST ============ */
 
+/* ----- Design tokens: mọi màu/size chỉ khai báo một lần ở đây ----- */
+:root {
+  --bg: #f4f1fb;
+  --surface: #ffffff;
+  --primary: #6d28d9;
+  --primary-strong: #5b21b6;
+  --primary-soft: #ede9fe;
+  --primary-tint: #faf8ff;
+  --on-primary: #ffffff;
+  --text: #111827;
+  --text-muted: #6b7280;
+  --text-faint: #9ca3af;
+  --border: #d8d3e8;
+  --danger-bg: #fde2e2;
+  --danger-fg: #b91c1c;
+  --danger-hover: #fbcaca;
+  --ring: rgba(109, 40, 217, .15);
+  --shadow: 0 14px 34px rgba(0, 0, 0, .1);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
   font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-  background: #f4f1fb;
-  color: #111827;
+  background: var(--bg);
+  color: var(--text);
   min-height: 100vh;
   display: flex;
   justify-content: center;
@@ -28,16 +50,16 @@ body {
 .app {
   width: 600px;
   max-width: 100%;
-  background: #ffffff;
-  border-radius: 12px;
+  background: var(--surface);
+  border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, .1);
+  box-shadow: var(--shadow);
 }
 
 /* ===== Thanh tiêu đề ===== */
 .app > header {
-  background: #6d28d9;
-  color: #ffffff;
+  background: var(--primary);
+  color: var(--on-primary);
   padding: 18px 24px;
 }
 .app > header h1 { font-size: 22px; }
@@ -48,29 +70,29 @@ body {
   display: flex;
   gap: 10px;
   padding: 18px 24px;
-  border-bottom: 1px solid #ede9fe;
+  border-bottom: 1px solid var(--primary-soft);
 }
 .add-bar input {
   flex: 1;
   min-width: 0;
   padding: 11px 14px;
-  border: 1px solid #d8d3e8;
-  border-radius: 8px;
-  background: #ffffff;
-  color: #111827;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
   font-family: inherit;
   font-size: 15px;
 }
 .add-bar input:focus {
   outline: none;
-  border-color: #6d28d9;
-  box-shadow: 0 0 0 3px rgba(109, 40, 217, .15);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--ring);
 }
 .add-bar button {
-  background: #6d28d9;
-  color: #ffffff;
+  background: var(--primary);
+  color: var(--on-primary);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   padding: 0 22px;
   font-family: inherit;
   font-size: 15px;
@@ -78,13 +100,13 @@ body {
   cursor: pointer;
   transition: background .15s ease;
 }
-.add-bar button:hover { background: #5b21b6; }
+.add-bar button:hover { background: var(--primary-strong); }
 
 /* ===== Dòng báo lỗi ô nhập ===== */
 .error-note {
   padding: 0 24px 14px;
   font-size: 13px;
-  color: #b91c1c;
+  color: var(--danger-fg);
 }
 .error-note[hidden] { display: none; }
 
@@ -96,7 +118,7 @@ body {
   align-items: center;
   gap: 12px;
   padding: 14px 24px;
-  border-bottom: 1px dashed #ede9fe;
+  border-bottom: 1px dashed var(--primary-soft);
   cursor: pointer;
   animation: slide-in .25s ease;
 }
@@ -104,39 +126,39 @@ body {
   from { opacity: 0; transform: translateY(-6px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.todo-item:hover { background: #faf8ff; }
+.todo-item:hover { background: var(--primary-tint); }
 
 /* Ô vuông đánh dấu: chỉ là khối trình bày, JS mới gắn hành vi */
 .checkbox {
   width: 22px;
   height: 22px;
   flex: 0 0 auto;
-  border: 2px solid #6d28d9;
+  border: 2px solid var(--primary);
   border-radius: 6px;
   position: relative;
 }
 /* Khi hoàn thành: tô màu chủ đạo + vẽ dấu tích bằng 2 cạnh viền xoay 45 độ */
-.todo-item.done .checkbox        { background: #6d28d9; }
+.todo-item.done .checkbox        { background: var(--primary); }
 .todo-item.done .checkbox::after {
   content: "";
   position: absolute;
   left: 6px; top: 2px;
   width: 5px; height: 10px;
-  border: solid #ffffff;
+  border: solid var(--on-primary);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
 
-.title { flex: 1; font-size: 15px; color: #111827; }
+.title { flex: 1; font-size: 15px; color: var(--text); }
 .todo-item.done .title {
   text-decoration: line-through;
-  color: #9ca3af;
+  color: var(--text-faint);
 }
 
 /* ===== Nút Xoá ===== */
 .delete-btn {
-  background: #fde2e2;
-  color: #b91c1c;
+  background: var(--danger-bg);
+  color: var(--danger-fg);
   border: none;
   border-radius: 6px;
   padding: 5px 12px;
@@ -145,13 +167,13 @@ body {
   cursor: pointer;
   transition: background .15s ease;
 }
-.delete-btn:hover { background: #fbcaca; }
+.delete-btn:hover { background: var(--danger-hover); }
 
 /* ===== Dòng trống ===== */
 .empty {
   padding: 24px;
   text-align: center;
-  color: #9ca3af;
+  color: var(--text-faint);
   font-style: italic;
   font-size: 14px;
 }
@@ -160,8 +182,8 @@ body {
 .counter {
   padding: 14px 24px;
   font-size: 13px;
-  color: #6b7280;
-  background: #faf8ff;
+  color: var(--text-muted);
+  background: var(--primary-tint);
 }
 
 /* ===== RESPONSIVE ===== */

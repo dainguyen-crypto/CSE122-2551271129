@@ -1,0 +1,176 @@
+/* ============ BÀI 16: TO-DO LIST ============ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background: #f4f1fb;
+  color: #111827;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px;
+}
+
+/* Chỉ dành cho máy đọc màn hình: vẫn tồn tại trong DOM để <label> hoạt động */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== Khung ứng dụng ===== */
+.ung-dung {
+  width: 600px;
+  max-width: 100%;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .1);
+}
+
+/* ===== Thanh tiêu đề ===== */
+.ung-dung > header {
+  background: #6d28d9;
+  color: #ffffff;
+  padding: 18px 24px;
+}
+.ung-dung > header h1 { font-size: 22px; }
+.ung-dung > header p  { font-size: 13px; opacity: .85; margin-top: 4px; }
+
+/* ===== Thanh nhập liệu ===== */
+.thanh-nhap {
+  display: flex;
+  gap: 10px;
+  padding: 18px 24px;
+  border-bottom: 1px solid #ede9fe;
+}
+.thanh-nhap input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid #d8d3e8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111827;
+  font-family: inherit;
+  font-size: 15px;
+}
+.thanh-nhap input:focus {
+  outline: none;
+  border-color: #6d28d9;
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, .15);
+}
+.thanh-nhap button {
+  background: #6d28d9;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0 22px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.thanh-nhap button:hover { background: #5b21b6; }
+
+/* ===== Dòng báo lỗi ô nhập ===== */
+.thong-bao-loi {
+  padding: 0 24px 14px;
+  font-size: 13px;
+  color: #b91c1c;
+}
+.thong-bao-loi[hidden] { display: none; }
+
+/* ===== Danh sách ===== */
+.danh-sach { list-style: none; }
+
+.cong-viec {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  border-bottom: 1px dashed #ede9fe;
+  cursor: pointer;
+  animation: xuat-hien .25s ease;
+}
+@keyframes xuat-hien {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.cong-viec:hover { background: #faf8ff; }
+
+/* Ô vuông đánh dấu: chỉ là khối trình bày, JS mới gắn hành vi */
+.o-kiem {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  border: 2px solid #6d28d9;
+  border-radius: 6px;
+  position: relative;
+}
+/* Khi hoàn thành: tô màu chủ đạo + vẽ dấu tích bằng 2 cạnh viền xoay 45 độ */
+.cong-viec.hoan-thanh .o-kiem        { background: #6d28d9; }
+.cong-viec.hoan-thanh .o-kiem::after {
+  content: "";
+  position: absolute;
+  left: 6px; top: 2px;
+  width: 5px; height: 10px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.ten-viec { flex: 1; font-size: 15px; color: #111827; }
+.cong-viec.hoan-thanh .ten-viec {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+/* ===== Nút Xoá ===== */
+.nut-xoa {
+  background: #fde2e2;
+  color: #b91c1c;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.nut-xoa:hover { background: #fbcaca; }
+
+/* ===== Dòng trống ===== */
+.trong {
+  padding: 24px;
+  text-align: center;
+  color: #9ca3af;
+  font-style: italic;
+  font-size: 14px;
+}
+
+/* ===== Chân trang ===== */
+.chan-trang {
+  padding: 14px 24px;
+  font-size: 13px;
+  color: #6b7280;
+  background: #faf8ff;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  body { padding: 24px 12px; }
+  .ung-dung { width: 100%; }
+  .ung-dung > header { padding: 16px; }
+  .thanh-nhap  { flex-direction: column; padding: 14px 16px; }
+  .thanh-nhap button { padding: 11px; }
+  .cong-viec   { padding: 12px 16px; gap: 10px; }
+  .chan-trang  { padding: 12px 16px; }
+}

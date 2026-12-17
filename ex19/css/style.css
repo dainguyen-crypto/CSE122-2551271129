@@ -1,0 +1,63 @@
+/* ============ BÀI 19: TRANG ĐỊA DANH MŨI NÉ ============ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  /* Tránh Georgia: font này render dấu tiếng Việt bị lệch */
+  font-family: "Times New Roman", "Nimbus Roman", serif;
+  background: #fffdf7;
+  color: #1f2937;
+  line-height: 1.7;
+  padding: 36px 18px;
+}
+
+/* ===== BỐ CỤC 2 CỘT: 300px cho ảnh, phần còn lại cho chữ ===== */
+.mui-ne-page {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* ===== CỘT TRÁI: ảnh bo góc + có bóng ===== */
+.dune-photo {
+  width: 100%;
+  height: auto;          /* HTML đã khai báo 500x325 nên không cần ép tỉ lệ */
+  display: block;
+  border-radius: 8px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .28);
+  background: #efe6d6;   /* màu chờ khi ảnh chưa tải kịp */
+}
+
+/* ===== CỘT PHẢI ===== */
+.text-col { min-width: 0; }  /* chữ dài không đẩy vỡ cột */
+
+/* --- Tiêu đề vàng đồng, nổi khối bằng 2 lớp bóng đỏ --- */
+h1 {
+  color: #c9a227;
+  font-size: 28px;
+  font-style: italic;
+  font-weight: 700;
+  margin-bottom: 16px;
+  text-shadow: 2px 2px 0 rgba(198, 40, 40, .55),
+               4px 4px 10px rgba(198, 40, 40, .25);
+}
+
+/* --- Khung nội dung viền nét đứt --- */
+.intro {
+  border: 2px dashed #e07b00;
+  border-radius: 8px;
+  padding: 18px 22px;
+  background: #ffffff;
+}
+.intro p { margin-bottom: 12px; text-align: justify; }
+.intro p:last-child { margin-bottom: 0; }
+
+/* --- Tô nổi bật từ khoá địa danh --- */
+.highlight {
+  color: #e53935;
+  font-weight: 700;
+  font-style: italic;
+}

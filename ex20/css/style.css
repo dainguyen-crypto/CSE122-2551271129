@@ -65,6 +65,14 @@ body {
 }
 
 /* ===== 2. THANH NÚT 13 HIỆU ỨNG ===== */
+/* Radio thật vẫn phải nhận focus và giữ trạng thái chọn cho công nghệ hỗ trợ,
+   nên ẩn bằng opacity/kích thước chứ KHÔNG display:none. */
+.fx-choice {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
 .button-bar {
   display: flex;
   flex-wrap: wrap;
@@ -85,63 +93,101 @@ body {
   transition: background .25s ease, color .25s ease, transform .1s ease;
 }
 .fx-btn:hover { background: #3b444c; }
-/* Nút đang được chọn: xanh sáng theo đề bài */
-.fx-btn.active {
+
+/* Nút đang được chọn: xanh sáng theo đề bài.
+   Radio nằm ở <main>, label nằm trong .button-bar nên không dùng được dấu "+";
+   phải liệt kê từng cặp — nhưng gộp hết vào một khối khai báo. */
+#fx-gray:checked ~ .button-bar [for="fx-gray"],
+#fx-xray:checked ~ .button-bar [for="fx-xray"],
+#fx-invert:checked ~ .button-bar [for="fx-invert"],
+#fx-fliph:checked ~ .button-bar [for="fx-fliph"],
+#fx-flipv:checked ~ .button-bar [for="fx-flipv"],
+#fx-glow:checked ~ .button-bar [for="fx-glow"],
+#fx-shadow:checked ~ .button-bar [for="fx-shadow"],
+#fx-bold-shadow:checked ~ .button-bar [for="fx-bold-shadow"],
+#fx-dropshadow:checked ~ .button-bar [for="fx-dropshadow"],
+#fx-blur:checked ~ .button-bar [for="fx-blur"],
+#fx-wave:checked ~ .button-bar [for="fx-wave"],
+#fx-mask:checked ~ .button-bar [for="fx-mask"],
+#fx-alpha:checked ~ .button-bar [for="fx-alpha"] {
   background: #0d6efd;
   border-color: #0d6efd;
   color: #ffffff;
   font-weight: 600;
 }
+
+/* Radio bị ẩn nên vẽ vòng phím lên label tương ứng, không người dùng nào Tab mà mất chỗ */
+#fx-gray:focus-visible ~ .button-bar [for="fx-gray"],
+#fx-xray:focus-visible ~ .button-bar [for="fx-xray"],
+#fx-invert:focus-visible ~ .button-bar [for="fx-invert"],
+#fx-fliph:focus-visible ~ .button-bar [for="fx-fliph"],
+#fx-flipv:focus-visible ~ .button-bar [for="fx-flipv"],
+#fx-glow:focus-visible ~ .button-bar [for="fx-glow"],
+#fx-shadow:focus-visible ~ .button-bar [for="fx-shadow"],
+#fx-bold-shadow:focus-visible ~ .button-bar [for="fx-bold-shadow"],
+#fx-dropshadow:focus-visible ~ .button-bar [for="fx-dropshadow"],
+#fx-blur:focus-visible ~ .button-bar [for="fx-blur"],
+#fx-wave:focus-visible ~ .button-bar [for="fx-wave"],
+#fx-mask:focus-visible ~ .button-bar [for="fx-mask"],
+#fx-alpha:focus-visible ~ .button-bar [for="fx-alpha"] {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
 .fx-btn:active { transform: scale(.95); }
 
 /* ================== 13 HIỆU ỨNG ================== */
+/* Mỗi hiệu ứng = một radio ở <main> + ":checked ~ .photo-frame" xuống tới ảnh.
+   Radio nào được chọn thì đúng một rule khớp, nên các hiệu ứng loại trừ nhau
+   mà không cần script nào gỡ lớp cũ hộ. */
+
 /* grayscale: ảnh đen trắng */
-.fx-image.gray { filter: grayscale(1); }
+#fx-gray:checked ~ .photo-frame .fx-image { filter: grayscale(1); }
 
 /* Xray: đảo màu + tăng tương phản -> như phim chụp X-quang */
-.fx-image.xray { filter: invert(1) grayscale(1) contrast(1.8) brightness(1.25); }
+#fx-xray:checked ~ .photo-frame .fx-image { filter: invert(1) grayscale(1) contrast(1.8) brightness(1.25); }
 
 /* invert: đảo toàn bộ màu */
-.fx-image.invert { filter: invert(1); }
+#fx-invert:checked ~ .photo-frame .fx-image { filter: invert(1); }
 
 /* transform: lật gương (không phải filter) */
-.fx-image.fliph { transform: scaleX(-1); }
-.fx-image.flipv { transform: scaleY(-1); }
+#fx-fliph:checked ~ .photo-frame .fx-image { transform: scaleX(-1); }
+#fx-flipv:checked ~ .photo-frame .fx-image { transform: scaleY(-1); }
 
 /* Glow: phát sáng bằng 2 lớp drop-shadow không offset */
-.fx-image.glow {
+#fx-glow:checked ~ .photo-frame .fx-image {
   filter: brightness(1.2)
           drop-shadow(0 0 10px #ffd54f)
           drop-shadow(0 0 28px #ff6f00);
 }
 
 /* Shadow: box-shadow -> bóng theo HÌNH CHỮ NHẬT của khung */
-.fx-image.shadow { box-shadow: 14px 14px 16px rgba(0, 0, 0, .75); }
+#fx-shadow:checked ~ .photo-frame .fx-image { box-shadow: 14px 14px 16px rgba(0, 0, 0, .75); }
 
 /* Bold Shadow: drop-shadow offset 0px -> bóng nét cứng, không mờ */
-.fx-image.bold-shadow {
+#fx-bold-shadow:checked ~ .photo-frame .fx-image {
   filter: drop-shadow(8px 8px 0 #000000)
           drop-shadow(11px 11px 0 rgba(255, 255, 255, .16));
 }
 
 /* DropShadow: drop-shadow -> bóng theo ĐƯỜNG VIỀN thật của ảnh */
-.fx-image.dropshadow { filter: drop-shadow(14px 14px 10px rgba(0, 0, 0, .8)); }
+#fx-dropshadow:checked ~ .photo-frame .fx-image { filter: drop-shadow(14px 14px 10px rgba(0, 0, 0, .8)); }
 
 /* Blur: làm mờ */
-.fx-image.blur { filter: blur(5px); }
+#fx-blur:checked ~ .photo-frame .fx-image { filter: blur(5px); }
 
 /* Wave: gọi bộ lọc SVG đã định nghĩa trong index.html */
-.fx-image.wave { filter: url(#wave-filter); }
+#fx-wave:checked ~ .photo-frame .fx-image { filter: url(#wave-filter); }
 
 /* Mask: khoét ảnh bằng gradient mờ dần ra biên.
    Safari chỉ nhận biến thể có tiền tố. */
-.fx-image.mask {
+#fx-mask:checked ~ .photo-frame .fx-image {
   -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 38%, transparent 76%);
           mask-image: radial-gradient(circle at 50% 45%, #000 38%, transparent 76%);
 }
 
 /* Alpha: trong suốt */
-.fx-image.alpha { filter: opacity(.3); }
+#fx-alpha:checked ~ .photo-frame .fx-image { filter: opacity(.3); }
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 520px) {

@@ -12,25 +12,42 @@
   <main class="fx-lab">
     <h1 class="sr-only">Bài 20: Phòng thí nghiệm hiệu ứng ảnh với CSS3 và SVG Filter</h1>
 
+    <!-- 13 radio đặt ngang hàng với .photo-frame để ":checked ~ .photo-frame"
+         với xuống được bức ảnh — đây là cách bài này đổi hiệu ứng mà không cần JS.
+         nhãn <label for> nằm ở thanh nút bên dưới, không cần chung cha với radio. -->
+    <input class="fx-choice" type="radio" name="fx" id="fx-gray" checked>
+    <input class="fx-choice" type="radio" name="fx" id="fx-xray">
+    <input class="fx-choice" type="radio" name="fx" id="fx-invert">
+    <input class="fx-choice" type="radio" name="fx" id="fx-fliph">
+    <input class="fx-choice" type="radio" name="fx" id="fx-flipv">
+    <input class="fx-choice" type="radio" name="fx" id="fx-glow">
+    <input class="fx-choice" type="radio" name="fx" id="fx-shadow">
+    <input class="fx-choice" type="radio" name="fx" id="fx-bold-shadow">
+    <input class="fx-choice" type="radio" name="fx" id="fx-dropshadow">
+    <input class="fx-choice" type="radio" name="fx" id="fx-blur">
+    <input class="fx-choice" type="radio" name="fx" id="fx-wave">
+    <input class="fx-choice" type="radio" name="fx" id="fx-mask">
+    <input class="fx-choice" type="radio" name="fx" id="fx-alpha">
+
     <section class="photo-frame" aria-live="polite">
-      <img id="fx-image" src="images/rose.gif" alt="Hoa hồng" width="400" height="400">
+      <img class="fx-image" src="images/rose.gif" alt="Hoa hồng" width="400" height="400">
       <p class="art-caption">Special For You</p>
     </section>
 
-    <div class="button-bar" id="button-bar" role="group" aria-label="Chọn hiệu ứng ảnh">
-      <button type="button" class="fx-btn active" data-effect="gray">Gray</button>
-      <button type="button" class="fx-btn" data-effect="xray">Xray</button>
-      <button type="button" class="fx-btn" data-effect="invert">Invert</button>
-      <button type="button" class="fx-btn" data-effect="fliph">FlipH</button>
-      <button type="button" class="fx-btn" data-effect="flipv">FlipV</button>
-      <button type="button" class="fx-btn" data-effect="glow">Glow</button>
-      <button type="button" class="fx-btn" data-effect="shadow">Shadow</button>
-      <button type="button" class="fx-btn" data-effect="bold-shadow">Bold Shadow</button>
-      <button type="button" class="fx-btn" data-effect="dropshadow">DropShadow</button>
-      <button type="button" class="fx-btn" data-effect="blur">Blur</button>
-      <button type="button" class="fx-btn" data-effect="wave">Wave</button>
-      <button type="button" class="fx-btn" data-effect="mask">Mask</button>
-      <button type="button" class="fx-btn" data-effect="alpha">Alpha</button>
+    <div class="button-bar" role="group" aria-label="Chọn hiệu ứng ảnh">
+      <label class="fx-btn" for="fx-gray">Gray</label>
+      <label class="fx-btn" for="fx-xray">Xray</label>
+      <label class="fx-btn" for="fx-invert">Invert</label>
+      <label class="fx-btn" for="fx-fliph">FlipH</label>
+      <label class="fx-btn" for="fx-flipv">FlipV</label>
+      <label class="fx-btn" for="fx-glow">Glow</label>
+      <label class="fx-btn" for="fx-shadow">Shadow</label>
+      <label class="fx-btn" for="fx-bold-shadow">Bold Shadow</label>
+      <label class="fx-btn" for="fx-dropshadow">DropShadow</label>
+      <label class="fx-btn" for="fx-blur">Blur</label>
+      <label class="fx-btn" for="fx-wave">Wave</label>
+      <label class="fx-btn" for="fx-mask">Mask</label>
+      <label class="fx-btn" for="fx-alpha">Alpha</label>
     </div>
 
     <svg class="svg-defs" width="0" height="0" aria-hidden="true">
@@ -42,7 +59,5 @@
       </defs>
     </svg>
   </main>
-
-  <script src="js/script.js" defer></script>
 </body>
 </html>

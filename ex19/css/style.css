@@ -9,6 +9,7 @@
   --frame: #e07b00;
   --highlight: #e53935;
   --placeholder: #efe6d6;
+  --caption: #6b7280;
   --shadow: 0 12px 26px rgba(0, 0, 0, .28);
   --title-shadow: 2px 2px 0 rgba(198, 40, 40, .55),
                   4px 4px 10px rgba(198, 40, 40, .25);
@@ -25,6 +26,7 @@
     --frame: #b46200;
     --highlight: #ff8a80;
     --placeholder: #2a2418;
+    --caption: #a8a29e;
     --shadow: 0 12px 26px rgba(0, 0, 0, .6);
   }
 }
@@ -58,6 +60,17 @@ body {
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   background: var(--placeholder);
+}
+
+/* ===== CHÚ THÍCH ẢNH =====
+   <figure> có margin mặc định 1em 40px của UA, nhưng rule `* { margin:0 }`
+   ở trên đã đè vì tác giả thắng UA trong cascade — không cần reset riêng. */
+.photo-col figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--caption);
+  text-align: center;
 }
 
 /* ===== CỘT PHẢI ===== */

@@ -126,7 +126,8 @@ body {
 
 /* Vòng viền chỉ hiện khi điều hướng bằng bàn phím, không hiện khi click chuột */
 .add-bar button:focus-visible,
-.delete-btn:focus-visible {
+.delete-btn:focus-visible,
+.checkbox:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
@@ -157,14 +158,17 @@ body {
 }
 .todo-item:hover { background: var(--primary-tint); }
 
-/* Ô vuông đánh dấu: chỉ là khối trình bày, JS mới gắn hành vi */
+/* Ô vuông: <button> nhưng bị bỏ hết style mặc định để vẽ lại bằng CSS */
 .checkbox {
   width: 22px;
   height: 22px;
   flex: 0 0 auto;
+  padding: 0;
+  background: transparent;
   border: 2px solid var(--primary);
   border-radius: 6px;
   position: relative;
+  cursor: pointer;
 }
 /* Khi hoàn thành: tô màu chủ đạo + vẽ dấu tích bằng 2 cạnh viền xoay 45 độ */
 .todo-item.done .checkbox        { background: var(--primary); }

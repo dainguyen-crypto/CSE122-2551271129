@@ -19,8 +19,13 @@ function createItem(task, index) {
   li.className = task.done ? "todo-item done" : "todo-item";
   li.dataset.index = index;                    // lưu vị trí trong mảng
 
-  const box = document.createElement("span");
+  // <button> thật -> Tab tới được, máy đọc màn hình đọc được trạng thái
+  const box = document.createElement("button");
+  box.type = "button";
   box.className = "checkbox";
+  box.setAttribute("aria-pressed", String(task.done));
+  box.setAttribute("aria-label",
+    task.done ? "Bỏ đánh dấu hoàn thành" : "Đánh dấu hoàn thành");
 
   const title = document.createElement("span");
   title.className = "title";
@@ -30,6 +35,7 @@ function createItem(task, index) {
   removeBtn.type = "button";
   removeBtn.className = "delete-btn";
   removeBtn.textContent = "Xoá";
+  removeBtn.setAttribute("aria-label", `Xoá việc: ${task.text}`);
 
   li.append(box, title, removeBtn);
   return li;
@@ -90,12 +96,21 @@ listEl.addEventListener("click", (event) => {
   const index = Number(item.dataset.index);
 
   if (event.target.closest(".delete-btn")) {
-    tasks.splice(index, 1);                 // xoá khỏi mảng -> vẽ lại số thứ tự
-  } else {
-    tasks[index].done = !tasks[index].done;
+    tasks.splice(index, 1);                    // xoá khỏi mảng -> vẽ lại số thứ tự
+    render();
+    return;
   }
 
-  render();
+  // Chỉ lật trạng thái tại chỗ, KHÔNG vẽ lại: giữ được focus cho người dùng bàn phím
+  tasks[index].done = !tasks[index].done;
+  item.classList.toggle("done", tasks[index].done);
+
+  const box = item.querySelector(".checkbox");
+  box.setAttribute("aria-pressed", String(tasks[index].done));
+  box.setAttribute("aria-label",
+    tasks[index].done ? "Bỏ đánh dấu hoàn thành" : "Đánh dấu hoàn thành");
+
+  updateCounter();
 });
 
 /* ----- Khởi động ----- */

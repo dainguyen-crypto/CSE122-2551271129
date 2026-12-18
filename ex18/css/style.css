@@ -98,11 +98,23 @@ h1 span {
   font-weight: 700;
   margin-bottom: 10px;
 }
-.southern-flavors li { margin-bottom: 7px; }
+/* Danh sách 2 cột: nội dung chảy hết cột trái rồi sang cột phải.
+   Đường dẫn url() tính từ css/ nên phải có ../ để tới images/. */
+.southern-flavors ul {
+  columns: 2;
+  column-gap: 40px;
+  padding-left: 26px;   /* mũi tên » ngang hơn disc nên cần thụt lề thêm */
+  list-style-image: url("../images/list-bullet.gif");
+}
+.southern-flavors li {
+  margin-bottom: 7px;
+  break-inside: avoid;  /* không cắt đôi một món qua cột khác */
+}
 
 /* ===== RESPONSIVE ===== */
 /* Màn hẹp: hai cột gộp một, ảnh nhảy lên đầu cho dễ nhìn */
 @media (max-width: 700px) {
   .article-grid { grid-template-columns: 1fr; }
   .photo-col { order: -1; }
+  .southern-flavors ul { columns: 1; }   /* cột đôi chật quá thì trả về một cột */
 }

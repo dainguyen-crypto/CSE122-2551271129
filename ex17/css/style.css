@@ -16,6 +16,7 @@
   --ok: #16a34a;
   --err: #dc2626;
   --err-bg: #fef2f2;
+  --ok-bg: #f0fdf4;
   --shadow: 0 12px 30px rgba(194, 65, 12, .08);
   --radius: 12px;
   --radius-sm: 8px;
@@ -38,6 +39,7 @@
     --ok: #4ade80;
     --err: #f87171;
     --err-bg: #3a1414;
+    --ok-bg: #10291a;
     --shadow: 0 12px 30px rgba(0, 0, 0, .5);
   }
 }
@@ -123,6 +125,20 @@ body {
 }
 .signup-card > button:hover  { background: var(--primary-strong); }
 .signup-card > button:active { transform: translateY(1px); }
+
+/* ===== Dòng xác nhận sau khi gửi thành công =====
+   JS bật/ẩn bằng thuộc tính hidden, không xoá khỏi DOM -> aria-live kịp đọc. */
+.form-status {
+  margin-top: 16px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ok);
+  background: var(--ok-bg);
+  border: 2px solid var(--ok);
+  border-radius: var(--radius-sm);
+}
+.form-status[hidden] { display: none; }
 
 /* Vòng viền bàn phím: chỉ hiện khi Tab, không hiện khi click chuột */
 .field-group input:focus-visible,

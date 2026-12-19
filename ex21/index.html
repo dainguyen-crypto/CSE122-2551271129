@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bài 21 - Bố cục cổng thông tin 4 vùng (banner, menu, main, quảng cáo) bằng CSS Grid Areas, thay thế frameset và có quy tắc responsive về 1 cột.">
+  <title>Bài 21: Cổng thông tin 4 vùng với CSS Grid Areas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="site-grid">
+
+    <!-- Vùng 1: banner trải suốt 3 cột -->
+    <header class="banner">
+      <img class="logo" src="images/logo.gif" alt="Logo Trung tâm Tin học" width="96" height="96">
+      <h1>Hệ thống bài tập Lập trình Web</h1>
+    </header>
+
+    <!-- Vùng 2: menu đọc bên trái -->
+    <nav class="side-nav" aria-label="Danh mục chủ đề">
+      <ul role="list">
+        <li><a href="#">Ngôn ngữ HTML</a></li>
+        <li><a href="#">Ngôn ngữ JavaScript</a></li>
+        <li><a href="#">Các đối tượng trong JavaScript</a></li>
+        <li><a href="#">CSS và bố cục hiện đại</a></li>
+      </ul>
+    </nav>
+
+    <!-- Vùng 3: nội dung chính -->
+    <main class="content" id="noi-dung">
+      <h2>Bài tập HTML cơ bản</h2>
+
+      <ul class="lesson-list" role="list">
+        <li>Đảo chuỗi</li>
+        <li>Phân tích chuỗi</li>
+        <li>Tìm và thay thế</li>
+      </ul>
+
+      <section class="prompt-box" aria-labelledby="prompt-title">
+        <h3 class="sr-only" id="prompt-title">Đề bài</h3>
+        <p>Thiết kế trang web có nội dung như sau:</p>
+        <div class="sample">
+          <p><strong>Trung Tâm Tin học &ndash; ĐH KHTN</strong></p>
+          <p>Chào mừng các bạn đến với ngôn ngữ HTML</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Vùng 4: dải quảng cáo bên phải -->
+    <aside class="ads" aria-label="Quảng cáo">
+      <div class="ad-box">
+        <img src="images/ad-01.gif" alt="Quảng cáo 1" width="130" height="180" loading="lazy">
+      </div>
+      <div class="ad-box">
+        <img src="images/ad-02.gif" alt="Quảng cáo 2" width="136" height="210" loading="lazy">
+      </div>
+    </aside>
+
+  </div>
+
+</body>
+</html>

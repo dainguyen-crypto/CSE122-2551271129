@@ -3,8 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bài 22 - Chuyển đổi giao diện Sáng/Tối bằng CSS Custom Properties và JavaScript, nút gạt accessibility, chuyển màu mượt bằng transition.">
   <title>Bài 22: Chuyển đổi giao diện Sáng / Tối với CSS Variables</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+  <main class="app">
+
+    <header class="topbar">
+      <h1>Chế độ Tối / Sáng</h1>
+
+      <!-- Nút gạt = <input type=checkbox> đội lốt: giữ nguyên focus + phím Space -->
+      <label class="switch" for="theme-toggle">
+        <input type="checkbox" id="theme-toggle" role="switch" aria-label="Bật giao diện tối">
+        <span class="switch-slider" aria-hidden="true"></span>
+      </label>
+    </header>
+
+    <section class="cards" aria-label="Ba kỹ thuật chính">
+
+      <article class="card">
+        <h2>Biến CSS (CSS Variables)</h2>
+        <p>Toàn bộ màu sắc khai báo trong <code>:root</code> và được ghi đè
+           bằng class <code>.dark</code> trên <code>&lt;body&gt;</code>.</p>
+      </article>
+
+      <article class="card">
+        <h2>Chuyển đổi bằng JavaScript</h2>
+        <p>Nút gạt thêm/bỏ class <code>.dark</code> — mọi thành phần tự đổi màu
+           mà không cần sửa từng rule.</p>
+      </article>
+
+      <article class="card">
+        <h2>Chuyển màu mượt</h2>
+        <p>Dùng <code>transition</code> để nền và chữ đổi dần, không bị giật.</p>
+      </article>
+
+    </section>
+
+    <!-- Dòng trạng thái, JavaScript ghi lại mỗi lần gạt -->
+    <p class="status-note" id="status-text" aria-live="polite">
+      Đây là giao diện ở chế độ Sáng (đang tắt).
+    </p>
+
+    <footer class="footnote">
+      <p>Bài 22 · CSE122 · MSSV 2551271129 — <a href="#top">Về đầu trang</a></p>
+    </footer>
+
+  </main>
+
+  <script src="js/script.js" defer></script>
 </body>
 </html>

@@ -25,7 +25,7 @@ const rules = [
     check(value) {
       const mail = value.trim();
       if (!mail) return "Vui lòng nhập email.";
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) {
+      if (!/^[^\s@]+@[^\s.@]+(\.[^\s.@]{2,})+$/.test(mail)) {
         return "Email phải có dạng ten@nhomkhau.vn.";
       }
       return "";

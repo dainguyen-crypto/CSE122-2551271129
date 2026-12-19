@@ -3,8 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bài 24: Bảng giá 3 gói dịch vụ</title>
+  <meta name="description" content="Bài 24 - Bảng giá 3 gói dịch vụ dựng bằng CSS Grid, thẻ nổi bật khi hover, gói phổ biến nhất được phóng to và đổi màu nút.">
+  <title>Bài 24: Bảng giá dịch vụ 3 gói chuyên nghiệp</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+  <main class="pricing" id="top">
+
+    <header class="page-head">
+      <h1>Bảng giá khoá học</h1>
+      <p>Chọn gói phù hợp — hiệu ứng chuyển động và làm nổi bật gói phổ biến.</p>
+    </header>
+
+    <section class="plan-grid" aria-label="Ba gói dịch vụ">
+
+      <!-- ===== GÓI 1 ===== -->
+      <article class="plan">
+        <span class="badge">Cơ bản</span>
+        <h2 class="plan-name">Starter</h2>
+        <p class="price"><span class="amount">0</span><span class="unit">đ</span></p>
+
+        <ul class="features" role="list">
+          <li>12 bài HTML/CSS</li>
+          <li>Video hướng dẫn</li>
+          <li>Hỗ trợ qua email</li>
+        </ul>
+
+        <button class="cta" type="button" aria-label="Bắt đầu với gói Starter">Bắt đầu</button>
+      </article>
+
+      <!-- ===== GÓI 2: gói nổi bật ===== -->
+      <article class="plan plan--featured">
+        <span class="badge">Phổ biến nhất</span>
+        <h2 class="plan-name">Pro</h2>
+        <p class="price"><span class="amount">499</span><span class="unit">k/tháng</span></p>
+
+        <ul class="features" role="list">
+          <li>30 bài HTML/CSS/JS</li>
+          <li>Bootstrap 6</li>
+          <li>Chấm bài + phản hồi</li>
+          <li>Hỗ trợ 1-1</li>
+        </ul>
+
+        <button class="cta" type="button" aria-label="Đăng ký gói Pro">Đăng ký ngay</button>
+      </article>
+
+      <!-- ===== GÓI 3 ===== -->
+      <article class="plan">
+        <span class="badge">Nâng cao</span>
+        <h2 class="plan-name">Team</h2>
+        <p class="price"><span class="amount">1.2</span><span class="unit">tr/tháng</span></p>
+
+        <ul class="features" role="list">
+          <li>Mọi quyền lợi gói Pro</li>
+          <li>Dự án nhóm</li>
+          <li>Mentor riêng</li>
+        </ul>
+
+        <button class="cta" type="button" aria-label="Liên hệ để dùng gói Team">Liên hệ</button>
+      </article>
+
+    </section>
+
+    <footer class="page-foot">
+      <p>Bài 24 · CSE122 · MSSV 2551271129 — <a href="#top">Về đầu trang</a></p>
+    </footer>
+
+  </main>
+
 </body>
 </html>

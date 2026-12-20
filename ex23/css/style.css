@@ -84,10 +84,14 @@ body {
 }
 
 /* ===== PHÓNG TO KHI RÊ CHUỘT HOẶC FOCUS BÀN PHÍM ===== */
-.photo-card:hover img {
-  transform: scale(1.12);
-}
+.photo-card:hover img,
+.photo-card:focus-visible img,
+.photo-card:focus img { transform: scale(1.12); }
 
+.photo-card:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
 
 /* ===== LỚP PHỦ TÊN ĐỊA DANH ===== */
 .photo-caption {
@@ -109,7 +113,9 @@ body {
 }
 
 /* Rê chuột / focus: lớp phủ đậm thêm và nhích lên */
-.photo-card:hover .photo-caption {
+.photo-card:hover .photo-caption,
+.photo-card:focus-visible .photo-caption,
+.photo-card:focus .photo-caption {
   transform: translateY(-4px);
   background: linear-gradient(to top,
               var(--shade-deep)   0%,

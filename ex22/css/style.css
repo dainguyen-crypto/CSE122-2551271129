@@ -1,0 +1,140 @@
+/* ==========================================================
+   BÀI 22 - SÁNG / TỐI BẰNG CSS CUSTOM PROPERTIES
+   Giai đoạn đầu: riêng bảng màu sáng; biến tối thêm ở bước sau.
+   ========================================================== */
+
+/* Chế độ SÁNG — giá trị mặc định */
+:root {
+  --bg:        #ffffff;
+  --text:      #0f172a;
+  --surface:   #f1f5f9;
+  --border:    #e2e8f0;
+  --accent:    #2563eb;
+  --knob-off:  #cbd5e1;
+  --knob:      #ffffff;
+  --knob-shadow: 0 2px 5px rgba(0, 0, 0, .3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 34px 16px;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Chuyển màu mượt cho mọi thành phần đổi theo theme */
+body, .topbar, .card, .status-note, .footnote, code {
+  transition: background-color .45s ease, color .45s ease, border-color .45s ease;
+}
+
+/* ===== Thanh đầu trang ===== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  margin-bottom: 18px;
+}
+.topbar h1 { font-size: 21px; }
+
+/* ===== Nút gạt viên thuốc 64 x 32 ===== */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 64px;
+  height: 32px;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+/* Giấu checkbox gốc nhưng vẫn nhận focus và click */
+.switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.switch-slider {
+  position: absolute;
+  inset: 0;
+  background: var(--knob-off);
+  border-radius: 999px;
+  transition: background-color .35s ease;
+}
+.switch-slider::before {
+  content: "";
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 26px; height: 26px;
+  background: var(--knob);
+  border-radius: 50%;
+  box-shadow: var(--knob-shadow);
+  transition: transform .35s ease;
+}
+.switch input:checked + .switch-slider          { background: var(--accent); }
+.switch input:checked + .switch-slider::before  { transform: translateX(32px); }
+.switch input:focus-visible + .switch-slider {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ===== Khối thẻ ===== */
+.cards {
+  display: grid;
+  gap: 14px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+}
+.card h2 {
+  color: var(--accent);
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+.card p { font-size: 14px; }
+
+/* ===== Mã nhỏ trong câu ===== */
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+/* ===== Dòng ghi chú + footer ===== */
+.status-note {
+  font-size: 13px;
+  opacity: .8;
+  padding-left: 2px;
+  margin-top: 14px;
+}
+.footnote {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text);
+  opacity: .7;
+}
+.footnote a { color: var(--accent); }
+
+

@@ -54,6 +54,16 @@ header h1 {
   line-height: 1.5;
 }
 
+.noscript-note {
+  margin: 18px 24px;
+  padding: 14px 16px;
+  border: 1px dashed var(--color-green-dark);
+  border-radius: 8px;
+  color: var(--color-green-dark);
+  font-style: italic;
+  text-align: center;
+}
+
 .luoi-ky-quan {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

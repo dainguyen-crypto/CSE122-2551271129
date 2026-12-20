@@ -108,7 +108,7 @@ body {
 /* ===== Nhãn gói ===== */
 .badge {
   align-self: center;          /* flex column -> căn giữa theo trục ngang */
-  display: inline-block;
+  display: inline-flex;
   background: var(--accent-soft);
   color: var(--accent);
   font-size: 11px;

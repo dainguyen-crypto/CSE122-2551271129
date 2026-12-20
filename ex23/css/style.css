@@ -1,0 +1,125 @@
+/* ==========================================================
+   BÀI 23 - THƯ VIỆN ẢNH VỚI HOVER ZOOM
+   Lưới 3 cột + lớp phủ chú thích gradient, đổi màu qua biến CSS.
+   ========================================================== */
+
+:root {
+  --page-bg:     #e8ebf7;
+  --panel-bg:    #f5f7ff;
+  --card-bg:     #dbe1ef;
+  --text:        #1f2937;
+  --text-muted:  #6b7280;
+  --caption:     #ffffff;
+  --shade-soft:  rgba(0, 0, 0, .80);
+  --shade-mid:   rgba(0, 0, 0, .35);
+  --shade-none:  rgba(0, 0, 0, 0);
+  --shade-deep:  rgba(0, 0, 0, .92);
+  --shade-strong:rgba(0, 0, 0, .50);
+  --shade-lean:  rgba(0, 0, 0, .05);
+  --shadow-card: 0 8px 20px rgba(0, 0, 0, .18);
+  --shadow-panel:0 14px 34px rgba(0, 0, 0, .10);
+  --focus-ring:  #2563eb;
+}
+
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background: var(--page-bg);
+  color: var(--text);
+  padding: 30px 16px;
+  line-height: 1.6;
+}
+
+/* Khung lớn chứa toàn bộ thư viện */
+.gallery {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: var(--panel-bg);
+  border-radius: 16px;
+  padding: 26px 24px 30px;
+  box-shadow: var(--shadow-panel);
+}
+
+/* ===== Tiêu đề ===== */
+.page-head { text-align: center; margin-bottom: 22px; }
+.page-head h1 { font-size: 24px; margin-bottom: 4px; }
+.page-head p  { font-size: 13px; color: var(--text-muted); }
+
+/* ===== LƯỚI 3 CỘT ===== */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+/* ===== MỖI Ô ẢNH ===== */
+.photo-card {
+  position: relative;          /* mốc cho .photo-caption absolutely */
+  border-radius: 12px;
+  overflow: hidden;            /* cắt phần ảnh phóng to tràn ra */
+  box-shadow: var(--shadow-card);
+  background: var(--card-bg);
+  cursor: pointer;
+}
+.photo-card img {
+  width: 100%;
+  height: 180px;
+  display: block;
+  object-fit: cover;           /* lấp đầy khung, không méo hình */
+  transition: transform .45s ease;
+}
+
+/* ===== PHÓNG TO KHI RÊ CHUỘT HOẶC FOCUS BÀN PHÍM ===== */
+.photo-card:hover img {
+  transform: scale(1.12);
+}
+
+
+/* ===== LỚP PHỦ TÊN ĐỊA DANH ===== */
+.photo-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 30px 14px 12px;     /* padding trên dày -> dải chuyển sắc thoải */
+  color: var(--caption);
+  font-size: 14px;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .6);
+  /* Trong suốt ở đỉnh -> đen mờ ở đáy, đọc được chữ trên nền ảnh sáng */
+  background: linear-gradient(to top,
+              var(--shade-soft)   0%,
+              var(--shade-mid)   45%,
+              var(--shade-none) 100%);
+  transition: transform .45s ease, background .45s ease;
+}
+
+/* Rê chuột / focus: lớp phủ đậm thêm và nhích lên */
+.photo-card:hover .photo-caption {
+  transform: translateY(-4px);
+  background: linear-gradient(to top,
+              var(--shade-deep)   0%,
+              var(--shade-strong)55%,
+              var(--shade-lean) 100%);
+}
+
+/* ===== Footer + liên kết về đầu trang ===== */
+.page-foot {
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(0, 0, 0, .08);
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.page-foot a { color: var(--focus-ring); }
+
+
+/* Tôn trọng cài đặt "giảm chuyển động" của hệ thống */
+@media (prefers-reduced-motion: reduce) {
+  .photo-card img, .photo-caption { transition: none; }
+  .photo-card:hover img,
+  .photo-card:focus img { transform: none; }
+}

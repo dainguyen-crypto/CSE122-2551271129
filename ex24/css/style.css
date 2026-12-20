@@ -1,0 +1,151 @@
+/* ==========================================================
+   BÀI 24 - BẢNG GIÁ 3 GÓI (PRICING TABLE)
+   Grid 3 cột + thẻ nổi bật; màu sắc gom hết vào :root.
+   ========================================================== */
+
+:root {
+  --page-bg:      #eef1fb;
+  --panel-bg:     #e9edfa;
+  --panel-border: #dbe1f5;
+  --card-bg:      #ffffff;
+  --card-border:  #e6e9f5;
+  --text:         #1e293b;
+  --text-amount:  #0f172a;
+  --text-muted:   #64748b;
+  --text-feature: #475569;
+  --accent:       #4f46e5;
+  --accent-dark:  #4338ca;
+  --accent-soft:  #e0e7ff;
+  --btn-bg:       #eef1f8;
+  --btn-hover:    #e2e7f2;
+  --btn-text:     #334155;
+  --hairline:     #f1f5f9;
+  --shadow-hover: 0 14px 30px rgba(15, 23, 42, .12);
+  --shadow-hot:   0 18px 36px rgba(79, 70, 229, .22);
+}
+
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background: var(--page-bg);
+  color: var(--text);
+  padding: 34px 16px;
+  line-height: 1.5;
+}
+
+.pricing {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  padding: 28px 26px 34px;
+}
+
+.page-head { text-align: center; margin-bottom: 30px; }
+.page-head h1 { font-size: 26px; margin-bottom: 5px; }
+.page-head p  { font-size: 13px; color: var(--text-muted); }
+
+/* ===== LƯỚI 3 GÓI ===== */
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  align-items: stretch;        /* 3 thẻ cao bằng nhau dù số quyền lợi khác nhau */
+}
+
+/* ===== THẺ GÓI ===== */
+.plan {
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border: 2px solid var(--card-border);
+  border-radius: 14px;
+  padding: 22px 20px;
+  text-align: center;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.plan:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Gói được đề xuất: nâng lên + viền accent */
+.plan--featured {
+  border-color: var(--accent);
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-hot);
+}
+.plan--featured:hover {
+  transform: translateY(-16px);
+  box-shadow: 0 22px 42px rgba(79, 70, 229, .30);
+}
+
+/* ===== Nhãn gói ===== */
+.badge {
+  align-self: center;          /* flex column -> căn giữa theo trục ngang */
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.plan-name { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+
+/* ===== Giá ===== */
+.price { margin-bottom: 16px; }
+.price .amount { font-size: 38px; font-weight: 800; color: var(--text-amount); }
+.price .unit   { font-size: 13px; color: var(--text-muted); margin-left: 3px; }
+
+/* ===== Danh sách quyền lợi ===== */
+.features {
+  list-style: none;
+  flex: 1;                     /* đẩy nút CTA xuống đáy, 3 nút thẳng hàng */
+  color: var(--text-feature);
+  font-size: 14px;
+  line-height: 2.05;
+  border-top: 1px solid var(--hairline);
+  padding-top: 12px;
+  margin-bottom: 18px;
+}
+
+/* ===== Nút CTA ===== */
+.cta {
+  width: 100%;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .25s ease, transform .1s ease;
+}
+.cta:hover  { background: var(--btn-hover); }
+.cta:active { transform: scale(.97); }
+
+.plan--featured .cta { background: var(--accent); color: #ffffff; }
+.plan--featured .cta:hover { background: var(--accent-dark); }
+
+/* ===== Footer ===== */
+.page-foot {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--panel-border);
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.page-foot a { color: var(--accent); }
+
+

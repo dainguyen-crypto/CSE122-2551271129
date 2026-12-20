@@ -6,7 +6,7 @@
 
 ## Ảnh chụp minh họa
 
-![Giao diện Bài 15](../docs/screenshots/ex15.png)
+![Giao diện Bài 15](screenshots/ex15.png)
 
 ## Cấu trúc thư mục
 
@@ -16,6 +16,8 @@ ex15/
 ├── README.md
 ├── css/
 │   └── style.css
+├── screenshots/
+│   └── ex15.png
 └── js/
     └── script.js
 ```

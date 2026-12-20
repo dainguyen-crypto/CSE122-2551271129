@@ -21,6 +21,18 @@
   --focus-ring:  #2563eb;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-bg:     #0b1020;
+    --panel-bg:    #151b2e;
+    --card-bg:     #232b45;
+    --text:        #e5e7eb;
+    --text-muted:  #9ca3af;
+    --shadow-card: 0 8px 20px rgba(0, 0, 0, .55);
+    --shadow-panel:0 14px 34px rgba(0, 0, 0, .6);
+    --focus-ring:  #60a5fa;
+  }
+}
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -116,6 +128,15 @@ body {
 }
 .page-foot a { color: var(--focus-ring); }
 
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .photo-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .photo-grid { grid-template-columns: 1fr; }
+  .gallery    { padding: 18px 14px 22px; }
+  .page-head h1 { font-size: 20px; }
+}
 
 /* Tôn trọng cài đặt "giảm chuyển động" của hệ thống */
 @media (prefers-reduced-motion: reduce) {

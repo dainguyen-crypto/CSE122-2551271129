@@ -1,6 +1,6 @@
 /* ==========================================================
    BÀI 22 - SÁNG / TỐI BẰNG CSS CUSTOM PROPERTIES
-   Giai đoạn đầu: riêng bảng màu sáng; biến tối thêm ở bước sau.
+   Nguyên tắc: mỗi màu chỉ xuất hiện MỘT lần, ở :root.
    ========================================================== */
 
 /* Chế độ SÁNG — giá trị mặc định */
@@ -13,6 +13,16 @@
   --knob-off:  #cbd5e1;
   --knob:      #ffffff;
   --knob-shadow: 0 2px 5px rgba(0, 0, 0, .3);
+}
+
+/* Chế độ TỐI — ghi đè đúng cùng bộ biến đó */
+body.dark {
+  --bg:        #0f172a;
+  --text:      #e2e8f0;
+  --surface:   #1e293b;
+  --border:    #334155;
+  --accent:    #60a5fa;
+  --knob-off:  #475569;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -137,4 +147,13 @@ code {
 }
 .footnote a { color: var(--accent); }
 
+@media (max-width: 520px) {
+  body    { padding: 18px 10px; }
+  .topbar { padding: 14px 16px; }
+  .topbar h1 { font-size: 18px; }
+}
 
+@media (prefers-reduced-motion: reduce) {
+  body, .topbar, .card, .status-note, .footnote, code,
+  .switch-slider, .switch-slider::before { transition: none; }
+}

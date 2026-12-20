@@ -16,6 +16,19 @@
   --page-shadow:  0 0 26px rgba(0, 0, 0, .12);
 }
 
+/* Bản tối: chỉ đổi bề mặt trung tính, giữ nguyên nhận diện đỏ của banner */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface:      #111827;
+    --surface-alt:  #1f2937;
+    --text:         #e5e7eb;
+    --text-muted:   #cbd5e1;
+    --brand-soft:   #4a3b12;
+    --border:       #374151;
+    --page-shadow:  0 0 26px rgba(0, 0, 0, .55);
+  }
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
@@ -167,4 +180,26 @@ body {
   height: auto;              /* giữ tỉ lệ gốc đã khai báo trong HTML */
   display: block;
   border-radius: 4px;
+}
+
+/* ================== RESPONSIVE ==================
+   Dưới 720px bỏ 3 cột, xếp chồng 1 cột: banner -> menu -> main -> ads. */
+@media (max-width: 720px) {
+  .site-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "banner"
+      "menu"
+      "main"
+      "ads";
+    min-height: auto;
+  }
+  .side-nav li { border-bottom: none; }
+  .side-nav a  { padding: 11px 16px; }
+  .ads         { display: flex; gap: 10px; }
+  .ad-box      { flex: 1; margin-bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-nav a { transition: none; }
 }

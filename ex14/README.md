@@ -6,7 +6,7 @@ Trang chuyên đề giới thiệu **6 kỳ quan thiên nhiên Việt Nam** sử
 
 ## Ảnh chụp minh họa
 
-![Giao diện Bài 14](../docs/screenshots/ex14.png)
+![Giao diện Bài 14](screenshots/ex14.png)
 
 ## Cấu trúc thư mục
 
@@ -18,6 +18,8 @@ ex14/
 │   └── style.css
 ├── js/
 │   └── script.js
+├── screenshots/
+│   └── ex14.png
 └── images/
     ├── 1-vinh-ha-long.jpg
     ├── 2-son-doong.jpg

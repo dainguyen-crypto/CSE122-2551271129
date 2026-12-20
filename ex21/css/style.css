@@ -1,0 +1,170 @@
+/* ==========================================================
+   BÀI 21 - BỐ CỤC CỔNG THÔNG TIN 4 VÙNG VỚI CSS GRID AREAS
+   Palette khai báo một lần ở :root, các rule chỉ tham chiếu biến.
+   ========================================================== */
+
+:root {
+  --brand:        #c62828;   /* đỏ chủ đạo của banner / tiêu đề */
+  --brand-dark:   #8e0000;   /* đáy gradient menu               */
+  --brand-soft:   #fce8a6;   /* nền dải danh sách bài tập       */
+  --surface:      #ffffff;   /* nền trang + vùng nội dung       */
+  --surface-alt:  #f9fafb;   /* nền khối mẫu                    */
+  --text:         #1f2937;
+  --text-muted:   #374151;
+  --text-on-brand:#ffffff;
+  --border:       #d1d5db;
+  --page-shadow:  0 0 26px rgba(0, 0, 0, .12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Accesibility: chữ chỉ dành cho trình đọc màn hình */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ================== BẢN ĐỒ VÙNG ==================
+   grid-template-areas thay thế hoàn toàn <frameset>:
+   mỗi tên trong ngoặc kép là một ô, lặp lại tên để chiếm nhiều cột. */
+.site-grid {
+  display: grid;
+  grid-template-columns: 200px 1fr 180px;   /* menu | content | ads */
+  grid-template-areas:
+    "banner banner banner"
+    "menu   main   ads";
+  min-height: 100vh;
+  max-width: 1100px;
+  margin: 0 auto;
+  box-shadow: var(--page-shadow);
+}
+
+/* Gán phần tử vào vùng đã đặt tên */
+.banner  { grid-area: banner; }
+.side-nav{ grid-area: menu;   }
+.content { grid-area: main;   }
+.ads     { grid-area: ads;    }
+
+/* ===== 1. BANNER ===== */
+.banner {
+  background: url("images/banner-bg.jpg") repeat-x center / cover;
+  background-color: var(--brand);
+  color: var(--text-on-brand);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 18px;
+  min-height: 66px;
+}
+.banner .logo {
+  height: 44px;
+  width: auto;
+  background: var(--surface);
+  border-radius: 4px;
+}
+.banner h1 {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+/* ===== 2. MENU ===== */
+.side-nav {
+  background: linear-gradient(var(--brand), var(--brand-dark));
+  color: var(--text-on-brand);
+}
+.side-nav ul { list-style: none; }
+.side-nav li { border-bottom: 1px solid rgba(255, 255, 255, .18); }
+.side-nav a {
+  display: block;
+  padding: 13px 14px;
+  color: var(--text-on-brand);
+  text-decoration: none;
+  font-size: 13px;
+  line-height: 1.45;
+  transition: background-color .2s ease, padding-left .2s ease;
+}
+.side-nav a:hover,
+.side-nav a:focus-visible {
+  background: rgba(0, 0, 0, .28);
+  outline: none;
+}
+.side-nav a:focus-visible {
+  outline: 2px solid var(--text-on-brand);
+  outline-offset: -4px;
+}
+
+/* ===== 3. NỘI DUNG CHÍNH ===== */
+.content {
+  background: var(--surface);
+  padding: 20px 26px 34px;
+}
+.content h2 {
+  color: var(--brand);
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+/* Dải danh sách bài tập nằm ngang trên nền vàng */
+.lesson-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  background: var(--brand-soft);
+  border-radius: 6px;
+  padding: 11px 16px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+.lesson-list li::before {
+  content: "\2022";          /* dấu đầu dòng */
+  margin-right: 7px;
+  color: var(--text-muted);
+}
+
+/* Khối đề bài + vùng mẫu */
+.prompt-box {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 22px 26px;
+  font-size: 14px;
+}
+.prompt-box > p { margin-bottom: 14px; }
+.sample {
+  background: var(--surface-alt);
+  border-radius: 6px;
+  padding: 18px;
+  text-align: center;
+  line-height: 1.7;
+}
+.sample p { font-size: 13px; }
+
+/* ===== 4. QUẢNG CÁO ===== */
+.ads {
+  background: var(--surface);
+  padding: 14px 12px;
+}
+.ad-box {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px;
+  margin-bottom: 12px;
+  background: var(--surface);
+}
+.ad-box img {
+  width: 100%;
+  height: auto;              /* giữ tỉ lệ gốc đã khai báo trong HTML */
+  display: block;
+  border-radius: 4px;
+}

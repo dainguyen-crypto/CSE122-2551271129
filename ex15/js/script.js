@@ -331,6 +331,9 @@
   });
 
   document.addEventListener("keydown", (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const fromButton = event.target instanceof Element && event.target.closest("button");
+    if (fromButton && (event.key === "Enter" || event.key === " ")) return;
     const { key } = event;
     if (/^[\d.]$/.test(key)) {
       appendDigitOrDot(key);

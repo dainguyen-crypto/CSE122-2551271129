@@ -104,11 +104,7 @@
     }
 
     if (BINARY_OPERATORS.has(prevChar)) {
-      if (op === "−" && expression.slice(-2, -1) !== "(" && expression.length > 1) {
-        expression = expression.slice(0, -1) + op;
-      } else if (expression.length > 1 || op === "−") {
-        expression = expression.slice(0, -1) + op;
-      }
+      expression = expression.slice(0, -1) + op;
       updateDisplay();
       return;
     }

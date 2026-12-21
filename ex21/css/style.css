@@ -54,6 +54,7 @@ body {
 .site-grid {
   display: grid;
   grid-template-columns: 200px 1fr 180px;   /* menu | content | ads */
+  grid-template-rows: auto 1fr;             /* banner giữ nguyên chiều cao nội dung */
   grid-template-areas:
     "banner banner banner"
     "menu   main   ads";

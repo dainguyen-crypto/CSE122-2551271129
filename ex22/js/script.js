@@ -8,7 +8,7 @@ function render() {
   const isDark = toggle.checked;
 
   // Tham số 2 của classList.toggle() = "buộc thêm / buộc bỏ" class
-  document.body.classList.toggle("dark", isDark);
+  document.body.classList.toggle("toi", isDark);
 
   statusText.textContent =
     `Đây là giao diện ở chế độ ${isDark ? "Tối (đang bật)." : "Sáng (đang tắt)."}`;

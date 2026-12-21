@@ -16,7 +16,7 @@
 }
 
 /* Chế độ TỐI — ghi đè đúng cùng bộ biến đó */
-body.dark {
+body.toi {
   --bg:        #0f172a;
   --text:      #e2e8f0;
   --surface:   #1e293b;

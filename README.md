@@ -25,7 +25,22 @@ CSE122-2551271129/
 ├── ex12/               # Bài 12 - Ứng dụng In lịch tờ theo Ngày – Tháng – Năm
 ├── ex13/               # Bài 13 - Đồng hồ số điện tử thời gian thực (setInterval)
 ├── ex14/               # Bài 14 - Trang chuyên đề 6 Kỳ quan thiên nhiên Việt Nam
-└── ex15/               # Bài 15 - Ứng dụng Máy tính bỏ túi đơn giản (Calculator)
+├── ex15/               # Bài 15 - Ứng dụng Máy tính bỏ túi đơn giản (Calculator)
+├── ex16/               # Bài 16 - Ứng dụng Quản lý danh sách việc cần làm (To-do List)
+├── ex17/               # Bài 17 - Kiểm tra dữ liệu biểu mẫu bằng JavaScript
+├── ex18/               # Bài 18 - Bài viết Bông điên điển & Danh sách ẩm thực 2 cột
+├── ex19/               # Bài 19 - Trang địa danh Mũi Né – Huyền bí và quyến rũ
+├── ex20/               # Bài 20 - Phòng thí nghiệm hiệu ứng ảnh với CSS3 & SVG Filter
+├── ex21/               # Bài 21 - Cổng thông tin 4 vùng với CSS Grid Areas
+├── ex22/               # Bài 22 - Chuyển đổi giao diện Sáng / Tối với CSS Variables
+├── ex23/               # Bài 23 - Thư viện ảnh nghệ thuật với hiệu ứng Hover Zoom
+├── ex24/               # Bài 24 - Bảng giá dịch vụ 3 gói chuyên nghiệp
+├── ex25/               # Bài 25 - Trang du lịch với Navbar & Grid (Bootstrap 6)
+├── ex26/               # Bài 26 - Form đăng ký câu lạc bộ (Bootstrap 6)
+├── ex27/               # Bài 27 - Trang sản phẩm du lịch với Card, Dialog & Accordion (Bootstrap 6)
+├── ex28/               # Bài 28 - Carousel & Tab điểm đến (Bootstrap 6)
+├── ex29/               # Bài 29 - Bảng kết quả học tập & Phân trang (Bootstrap 6)
+└── ex30/               # Bài 30 - Bảng điều khiển quản trị Admin Dashboard (Bootstrap 6)
 ```
 
 Mỗi thư mục `exXX/` đều có cấu trúc chuẩn gồm `index.html`, `README.md`, `css/style.css`, kèm `images/` (nếu bài sử dụng hình ảnh) và `js/script.js` (nếu bài có xử lý tương tác JavaScript).
@@ -49,6 +64,21 @@ Mỗi thư mục `exXX/` đều có cấu trúc chuẩn gồm `index.html`, `REA
 | 13 | [`ex13/`](./ex13/index.html) | Đồng hồ số điện tử thời gian thực (`setInterval`) | HTML5, CSS3, JS | [README.md](./ex13/README.md) |
 | 14 | [`ex14/`](./ex14/index.html) | Trang chuyên đề 6 Kỳ quan thiên nhiên Việt Nam | HTML5, CSS3, JS | [README.md](./ex14/README.md) |
 | 15 | [`ex15/`](./ex15/index.html) | Ứng dụng Máy tính bỏ túi đơn giản (Calculator) | HTML5, CSS3, JS ES6+ | [README.md](./ex15/README.md) |
+| 16 | [`ex16/`](./ex16/index.html) | Ứng dụng Quản lý danh sách việc cần làm (To-do List) | HTML5, CSS3, JS | [README.md](./ex16/README.md) |
+| 17 | [`ex17/`](./ex17/index.html) | Kiểm tra dữ liệu biểu mẫu bằng JavaScript | HTML5, CSS3, JS | [README.md](./ex17/README.md) |
+| 18 | [`ex18/`](./ex18/index.html) | Bài viết Bông điên điển & Danh sách ẩm thực 2 cột | HTML5, CSS3 | [README.md](./ex18/README.md) |
+| 19 | [`ex19/`](./ex19/index.html) | Trang địa danh Mũi Né – Huyền bí và quyến rũ | HTML5, CSS3 | [README.md](./ex19/README.md) |
+| 20 | [`ex20/`](./ex20/index.html) | Phòng thí nghiệm hiệu ứng ảnh với CSS3 & SVG Filter | HTML5, CSS3, SVG | [README.md](./ex20/README.md) |
+| 21 | [`ex21/`](./ex21/index.html) | Cổng thông tin 4 vùng với CSS Grid Areas | HTML5, CSS3 Grid | [README.md](./ex21/README.md) |
+| 22 | [`ex22/`](./ex22/index.html) | Chuyển đổi giao diện Sáng / Tối với CSS Variables | HTML5, CSS3, JS | [README.md](./ex22/README.md) |
+| 23 | [`ex23/`](./ex23/index.html) | Thư viện ảnh nghệ thuật với hiệu ứng Hover Zoom | HTML5, CSS3 | [README.md](./ex23/README.md) |
+| 24 | [`ex24/`](./ex24/index.html) | Bảng giá dịch vụ 3 gói chuyên nghiệp | HTML5, CSS3 Grid | [README.md](./ex24/README.md) |
+| 25 | [`ex25/`](./ex25/index.html) | Trang du lịch với Navbar & Grid | Bootstrap 6 | *(đang hoàn thiện)* |
+| 26 | [`ex26/`](./ex26/index.html) | Form đăng ký câu lạc bộ | Bootstrap 6, JS | *(đang hoàn thiện)* |
+| 27 | [`ex27/`](./ex27/index.html) | Trang sản phẩm du lịch với Card, Dialog & Accordion | Bootstrap 6 | *(đang hoàn thiện)* |
+| 28 | [`ex28/`](./ex28/index.html) | Carousel & Tab điểm đến | Bootstrap 6 | *(đang hoàn thiện)* |
+| 29 | [`ex29/`](./ex29/index.html) | Bảng kết quả học tập & Phân trang | Bootstrap 6 | *(đang hoàn thiện)* |
+| 30 | [`ex30/`](./ex30/index.html) | Bảng điều khiển quản trị Admin Dashboard | Bootstrap 6 | *(đang hoàn thiện)* |
 
 ## Công nghệ & Quy chuẩn thực hiện
 
@@ -71,7 +101,7 @@ npx live-server .
 python -m http.server 8000
 ```
 
-Sau khi chạy, mở trình duyệt tại `http://localhost:8000/ex14/` hoặc `http://localhost:8000/ex15/` (tương tự cho `ex01/`–`ex13/`).
+Sau khi chạy, mở trình duyệt tại `http://localhost:8000/ex14/` hoặc `http://localhost:8000/ex15/` (tương tự cho các thư mục `ex01/`–`ex30/`).
 
 ## Ảnh minh họa mẫu (Bài 14 & Bài 15)
 

@@ -75,7 +75,7 @@ body {
   /* Lớp phủ đỏ gần đặc giữ đúng mockup, ảnh nền chỉ còn là hoa văn rất mờ */
   background:
     linear-gradient(rgba(198, 40, 40, .96), rgba(142, 0, 0, .96)),
-    url("../images/banner-bg.jpg") repeat-x center / cover;
+    url("../images/Nen_banner.jpg") repeat-x center / cover;
   color: var(--text-on-brand);
   display: flex;
   align-items: center;

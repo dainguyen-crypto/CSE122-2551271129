@@ -166,3 +166,13 @@ body {
     --color-page-bg: #030712;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+
+  .btn:active {
+    transform: none;
+  }
+}

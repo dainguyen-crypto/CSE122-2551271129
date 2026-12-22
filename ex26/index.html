@@ -9,7 +9,71 @@
   <title>Bài 26: Form đăng ký CLB Lập trình Web với Bootstrap</title>
 </head>
 <body class="bg-1 py-7">
-  <!-- Đầu trang -->
-  <!-- Form đăng ký #frmClb -->
+  <div class="container">
+    <div class="card club-card shadow-sm mx-auto">
+      <div class="card-header bg-success fg-contrast-success fw-bold fs-lg">Đăng ký Câu lạc bộ Lập trình Web</div>
+      <div class="card-body p-7">
+        <form id="frmClb" class="row g-5" data-bs-validate>
+          <div class="md:col-6 form-field">
+            <label class="form-label fw-semibold" for="hoTen">Họ và tên</label>
+            <input class="form-control" type="text" id="hoTen" placeholder="Nguyễn Văn A" required>
+          </div>
+          <div class="md:col-6 form-field">
+            <label class="form-label fw-semibold" for="maSv">Mã sinh viên</label>
+            <input class="form-control" type="text" id="maSv" placeholder="2251172001" required>
+          </div>
+
+          <div class="md:col-6 form-field">
+            <label class="form-label fw-semibold" for="email">Email</label>
+            <input class="form-control" type="email" id="email" placeholder="sv@tlu.edu.vn" required>
+          </div>
+          <div class="md:col-6 form-field">
+            <label class="form-label fw-semibold" for="lop">Lớp</label>
+            <select class="form-control" id="lop">
+              <option>64KTPM1</option>
+              <option>64KTPM2</option>
+              <option>64CNTT1</option>
+              <option>64HTTT1</option>
+            </select>
+          </div>
+
+          <div class="col-12 form-group">
+            <label class="form-label fw-semibold">Kỹ năng yêu thích</label>
+            <div class="d-flex flex-wrap gap-7">
+              <div class="form-field">
+                <input class="radio" type="radio" name="kn" id="kn-html" checked>
+                <label for="kn-html">HTML5 / CSS3</label>
+              </div>
+              <div class="form-field">
+                <input class="radio" type="radio" name="kn" id="kn-js">
+                <label for="kn-js">JavaScript</label>
+              </div>
+              <div class="form-field">
+                <input class="radio" type="radio" name="kn" id="kn-bootstrap">
+                <label for="kn-bootstrap">Bootstrap 6</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label fw-semibold" for="mucTieu">Mục tiêu tham gia</label>
+            <textarea class="form-control" id="mucTieu" rows="3" placeholder="Giới thiệu ngắn gọn về bản thân..."></textarea>
+          </div>
+
+          <div class="col-12 form-field">
+            <input class="check" type="checkbox" id="camKet" checked required>
+            <label for="camKet">Tôi cam kết tham gia đầy đủ các buổi sinh hoạt CLB</label>
+          </div>
+
+          <div class="col-12 text-end">
+            <button type="reset" class="btn-solid theme-secondary me-3">Nhập lại</button>
+            <button type="submit" class="btn-solid theme-success">Đăng ký ngay</button>
+          </div>
+        </form>
+
+        <!-- Thông báo kết quả #ketQua -->
+      </div>
+    </div>
+  </div>
 </body>
 </html>

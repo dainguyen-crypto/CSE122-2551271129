@@ -3,14 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bài 30 - Bảng điều khiển quản trị Admin Dashboard với sidebar, thẻ chỉ số, thanh tiến độ và list group, dựng bằng Bootstrap 6.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
   <title>Bài 30: Bảng điều khiển quản trị Admin Dashboard</title>
 </head>
 <body class="bg-1">
-  <!-- Thanh bên điều hướng -->
-  <!-- Vùng chính: thẻ thống kê + bảng -->
-  <!-- Chân trang -->
+  <div class="container-fluid px-0">
+    <div class="row g-0 min-vh-100">
+      <aside class="sidebar bg-inverse fg-white p-5">
+        <h5 class="fw-bold border-bottom pb-3">CSE.TLU Admin</h5>
+        <ul class="nav flex-column gap-1 mt-5">
+          <li class="nav-item">
+            <a class="nav-link w-100 justify-content-start active bg-primary fg-white rounded" aria-current="page" href="#">Tổng quan</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link w-100 justify-content-start fg-white fg-opacity-50" href="#">Sinh viên</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link w-100 justify-content-start fg-white fg-opacity-50" href="#">Bài tập</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link w-100 justify-content-start fg-white fg-opacity-50" href="#">Báo cáo</a>
+          </li>
+        </ul>
+      </aside>
+
+      <main class="col p-7">
+        <div class="d-flex justify-content-between align-items-center mb-7">
+          <h3 class="fw-bold mb-0">Bảng điều khiển học phần Web</h3>
+          <button type="button" class="btn-solid theme-primary btn-sm">+ Thêm bài tập</button>
+        </div>
+
+        <!-- 4 thẻ KPI -->
+
+        <!-- Danh sách tiến độ theo chương -->
+      </main>
+    </div>
+  </div>
 </body>
 </html>

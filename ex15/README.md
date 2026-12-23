@@ -50,6 +50,31 @@ Mở trình duyệt tại địa chỉ `http://localhost:8000/ex15/`.
 - `10 ÷ 0` → hiển thị `Lỗi chia 0`; biểu thức thiếu ngoặc/toán hạng → `Lỗi biểu thức`.
 - Bấm `C` hoặc `Escape` → xóa sạch biểu thức về `0`.
 
+## Kết quả kiểm toán tự động (probe giả lập phím, headless Chrome)
+
+Bản cuối đạt **25/25 assertion** (đo 21/12). Bốn khuyết điểm thật tìm ra từ audit 18/12
+đã sửa bằng commit riêng:
+
+- `Ctrl+C` / `Cmd+C` / `Ctrl+Alt+…` không còn nhập số hay xóa màn hình — keydown bỏ qua
+  tổ hợp phím gợi ý (guard `ctrlKey/metaKey/altKey`, sửa `f982aeb`);
+- Focus đang nằm trên nút: Enter/Space dùng click native, không bị xử lý hai lần
+  (`f982aeb`);
+- Dấu `-` đầu biểu thức thay được bằng phép toán khác (`69cc18d`);
+- `prefers-reduced-motion: reduce` tắt transition/scale của nút (`08eccf1`).
+
+Ca biểu thức đã kiểm chứng: `2+3*4→14`, `2*(3+4)→14`, `(2+3)*4→20`, `50%→0.5`,
+`0.1+0.2→0.3` (làm tròn 12 chữ số), `5/0→Lỗi chia 0`, `(1→Lỗi biểu thức` (không tự
+đóng ngoặc), `(1)→1`, `9*9*9*9*9→kết quả hợp lệ`, `Escape→0`.
+
+Chuỗi độc hại không tới được parser: `constructor`, `[]` bị lọc ký tự từng ký tự →
+biểu thức rỗng, giữ nguyên `0`; `alert(1)` còn lại `(1)` → `1`. Mã **không dùng**
+`eval`/`new Function`.
+
+## Quyết định đặt tên
+
+Bảng thông số đề bài (id 51) ấn định `.may-tinh`, `.man-hinh`, `.phep-tinh`,
+`.ket-qua` — giữ nguyên tên tiếng Việt theo đề.
+
 ## Công nghệ sử dụng
 
 - HTML5

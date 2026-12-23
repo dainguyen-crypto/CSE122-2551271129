@@ -55,6 +55,26 @@ Mở trình duyệt tại địa chỉ `http://localhost:8000/ex14/`.
 - Kiểm tra responsive ở `320px`, `375px`, `768px`, `1280px`: không tràn ngang, lưới tự co về 2 cột và 1 cột.
 - Console trình duyệt sạch lỗi (`0` lỗi JS, `0` lỗi 404).
 
+## Kết quả kiểm toán tự động (probe headless Chrome, đo 18/12 trên bản thật)
+
+23 assertion chạy trong iframe; toàn bộ hành vi đúng như thiết kế và mọi phát hiện
+thiếu sót đều đã được sửa bằng commit riêng, sau đó đo lại trên bản cuối:
+
+| Nhóm | Assertion | Trạng thái chốt |
+|---|---|---|
+| Render | 6 thẻ + 6 ảnh trong lưới; mỗi thẻ có `<h2>` và `<p>` | ✅ |
+| Ảnh | `alt` + `width`/`height` nội tại + `loading="lazy"` trên mọi `img`; `naturalWidth > 0` cả 6 ảnh | ✅ |
+| Ngữ nghĩa | lưới là `div` mang role khai niệm; `article` thuộc `<main>`; đúng 1 `<main>`; nội dung lazy-render = 2 | ✅ |
+| Tiếp cận | thẻ bắt đầu từ `h1`, không nhảy cấp; `lang="vi"`; `div` + `aria-label` trần **không** phải region → bổ sung `role="region"` | ✅ (sửa `975a3d7`) |
+| CSS | `:root` token, nền tối `prefers-color-scheme`, `transition` trên `.the` đã có sẵn; `prefers-reduced-motion` thiếu → bổ sung | ✅ (sửa `d52983b`) |
+| Cấu trúc | đúng 1 stylesheet ngoài; `noscript` thiếu → bổ sung; lớp tiếng Việt còn nguyên trong HTML | ✅ (sửa `62bb09b`) |
+
+## Quyết định đặt tên
+
+Bảng thông số đề bài (id 50) ấn định selector `.dan-nhap`, `.luoi-ky-quan`,
+`article.the`, `#luoi-ky-quan` — **giữ nguyên tên tiếng Việt theo đề**, đổi tên sẽ lệch
+đặc tả. Tên ảnh `1-vinh-ha-long.jpg`…`6-phong-nha.jpg` cũng theo đúng danh sách trong đề.
+
 ## Công nghệ sử dụng
 
 - HTML5

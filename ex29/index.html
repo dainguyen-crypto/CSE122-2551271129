@@ -74,9 +74,37 @@
           </table>
         </div>
 
-        <!-- Phân trang -->
+        <nav aria-label="Phân trang bảng kết quả">
+          <ul class="pagination justify-content-center mb-0">
+            <li class="page-item disabled"><a class="page-link" href="#">Trước</a></li>
+            <li class="page-item active"><a class="page-link" href="#" aria-current="page">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item"><a class="page-link" href="#">Sau</a></li>
+          </ul>
+        </nav>
       </div>
     </div>
   </div>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    const pageLinks = document.querySelectorAll(".pagination .page-link");
+    pageLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        const item = link.closest(".page-item");
+        if (item.classList.contains("disabled") || !/^[123]$/.test(link.textContent.trim())) {
+          return;
+        }
+        document.querySelectorAll(".pagination .page-item").forEach((entry) => {
+          entry.classList.remove("active");
+          entry.querySelector(".page-link").removeAttribute("aria-current");
+        });
+        item.classList.add("active");
+        link.setAttribute("aria-current", "page");
+      });
+    });
+  </script>
 </body>
 </html>

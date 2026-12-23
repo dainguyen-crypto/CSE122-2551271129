@@ -3,15 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bài 28 - Trang giới thiệu hành trình du lịch với Carousel trình chiếu ảnh và Nav Pills chuyển tab thông tin, dựng bằng Bootstrap 6.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
   <title>Bài 28: Trình chiếu ảnh Carousel &amp; Tabs</title>
 </head>
 <body class="bg-1">
-  <!-- Đầu trang -->
-  <!-- Carousel -->
-  <!-- Tabs theo vùng miền -->
-  <!-- Chân trang -->
+  <div class="container">
+    <h1 class="text-center fg-primary fw-bold">Khám phá điểm đến</h1>
+
+    <div id="trinh" class="carousel carousel-overlay slide rounded overflow-hidden shadow">
+      <div class="carousel-inner">
+        <div class="carousel-item active position-relative">
+          <img src="images/1-vinh-ha-long.jpg" alt="Vịnh Hạ Long" class="d-block w-100">
+          <div class="position-absolute bottom-0 start-50 translate-middle-x mb-12 bg-black bg-opacity-50 fg-white text-center rounded px-7 py-3">
+            <h5>Vịnh Hạ Long</h5>
+            <p class="mb-0">Kỳ quan thiên nhiên thế giới</p>
+          </div>
+        </div>
+        <div class="carousel-item position-relative">
+          <img src="images/2-son-doong.jpg" alt="Hang Sơn Đoòng" class="d-block w-100">
+          <div class="position-absolute bottom-0 start-50 translate-middle-x mb-12 bg-black bg-opacity-50 fg-white text-center rounded px-7 py-3">
+            <h5>Hang Sơn Đoòng</h5>
+            <p class="mb-0">Khám phá lòng đất kỳ vĩ</p>
+          </div>
+        </div>
+        <div class="carousel-item position-relative">
+          <img src="images/3-thac-ban-gioc.jpg" alt="Thác Bản Giốc" class="d-block w-100">
+          <div class="position-absolute bottom-0 start-50 translate-middle-x mb-12 bg-black bg-opacity-50 fg-white text-center rounded px-7 py-3">
+            <h5>Thác Bản Giốc</h5>
+            <p class="mb-0">Vẻ đẹp biên cương Việt Nam</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-overlay-controls">
+        <button class="btn-icon btn-subtle theme-secondary" type="button" data-bs-target="#trinh" data-bs-slide="prev">
+          <span class="carousel-icon-prev"></span>
+          <span class="visually-hidden">Trước</span>
+        </button>
+        <div class="carousel-indicators">
+          <button type="button" class="active" aria-current="true" aria-label="Ảnh 1: Vịnh Hạ Long" data-bs-target="#trinh" data-bs-slide-to="0"></button>
+          <button type="button" aria-label="Ảnh 2: Hang Sơn Đoòng" data-bs-target="#trinh" data-bs-slide-to="1"></button>
+          <button type="button" aria-label="Ảnh 3: Thác Bản Giốc" data-bs-target="#trinh" data-bs-slide-to="2"></button>
+        </div>
+        <button class="btn-icon btn-subtle theme-secondary" type="button" data-bs-target="#trinh" data-bs-slide="next">
+          <span class="carousel-icon-next"></span>
+          <span class="visually-hidden">Tiếp</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tabs theo vùng miền -->
+  </div>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

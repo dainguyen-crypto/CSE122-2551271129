@@ -73,12 +73,12 @@ Mỗi thư mục `exXX/` đều có cấu trúc chuẩn gồm `index.html`, `REA
 | 22 | [`ex22/`](./ex22/index.html) | Chuyển đổi giao diện Sáng / Tối với CSS Variables | HTML5, CSS3, JS | [README.md](./ex22/README.md) |
 | 23 | [`ex23/`](./ex23/index.html) | Thư viện ảnh nghệ thuật với hiệu ứng Hover Zoom | HTML5, CSS3 | [README.md](./ex23/README.md) |
 | 24 | [`ex24/`](./ex24/index.html) | Bảng giá dịch vụ 3 gói chuyên nghiệp | HTML5, CSS3 Grid | [README.md](./ex24/README.md) |
-| 25 | [`ex25/`](./ex25/index.html) | Trang du lịch với Navbar & Grid | Bootstrap 6 | *(đang hoàn thiện)* |
-| 26 | [`ex26/`](./ex26/index.html) | Form đăng ký câu lạc bộ | Bootstrap 6, JS | *(đang hoàn thiện)* |
-| 27 | [`ex27/`](./ex27/index.html) | Trang sản phẩm du lịch với Card, Dialog & Accordion | Bootstrap 6 | *(đang hoàn thiện)* |
-| 28 | [`ex28/`](./ex28/index.html) | Carousel & Tab điểm đến | Bootstrap 6 | *(đang hoàn thiện)* |
-| 29 | [`ex29/`](./ex29/index.html) | Bảng kết quả học tập & Phân trang | Bootstrap 6 | *(đang hoàn thiện)* |
-| 30 | [`ex30/`](./ex30/index.html) | Bảng điều khiển quản trị Admin Dashboard | Bootstrap 6 | *(đang hoàn thiện)* |
+| 25 | [`ex25/`](./ex25/index.html) | Trang du lịch với Navbar & Grid | Bootstrap 6 | [README.md](./ex25/README.md) |
+| 26 | [`ex26/`](./ex26/index.html) | Form đăng ký câu lạc bộ | Bootstrap 6, JS | [README.md](./ex26/README.md) |
+| 27 | [`ex27/`](./ex27/index.html) | Trang sản phẩm du lịch với Card, Dialog & Accordion | Bootstrap 6 | [README.md](./ex27/README.md) |
+| 28 | [`ex28/`](./ex28/index.html) | Carousel & Tab điểm đến | Bootstrap 6 | [README.md](./ex28/README.md) |
+| 29 | [`ex29/`](./ex29/index.html) | Bảng kết quả học tập & Phân trang | Bootstrap 6 | [README.md](./ex29/README.md) |
+| 30 | [`ex30/`](./ex30/index.html) | Bảng điều khiển quản trị Admin Dashboard | Bootstrap 6 | [README.md](./ex30/README.md) |
 
 ## Công nghệ & Quy chuẩn thực hiện
 
